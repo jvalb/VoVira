@@ -2,21 +2,30 @@
 """
 Pipeline 03 — Agregador Oficial Multi-Esfera (Nacional e Estadual) do Monitor de Propostas (VoVira).
 
-APIs Oficiais Agrupadas:
-1. Câmara dos Deputados (Federal):
+APIs Oficiais Agrupadas (7 Redes Governamentais):
+1. Câmara dos Deputados (Federal — Proposições e Votações):
    https://dadosabertos.camara.leg.br/api/v2/proposicoes/{camaraId}
+   https://dadosabertos.camara.leg.br/api/v2/proposicoes/{camaraId}/votacoes
 2. Senado Federal & Congresso Nacional (Federal):
    https://legis.senado.leg.br/dadosabertos/processo/{senadoId}
-   Documentação Swagger: https://legis.senado.leg.br/dadosabertos/api-docs/swagger-ui/index.html
-3. Assembleias Legislativas Estaduais (Estadual — Rede SAPL/Interlegis e APIs Estaduais):
+3. Assembleias Legislativas Estaduais (Estadual — 8 UFs SAPL/Interlegis + ALMG = 9 UFs):
    - ALMG (Minas Gerais): https://dadosabertos.almg.gov.br/ws/proposicoes/...
    - ALEPI (Piauí):       https://sapl.al.pi.leg.br/api/norma/normajuridica/...
    - ALPB (Paraíba):      https://sapl.al.pb.leg.br/api/norma/normajuridica/...
    - ALEAM (Amazonas):    https://sapl.al.am.leg.br/api/norma/normajuridica/...
    - ALTO (Tocantins):    https://sapl.al.to.leg.br/api/norma/normajuridica/...
    - ALEAC (Acre):        https://sapl.al.ac.leg.br/api/norma/normajuridica/...
-4. Banco Central do Brasil — SGS (Indicadores Macroeconômicos):
-   https://api.bcb.gov.br/dados/serie/bcdata.sgs.1619/dados/ultimos/1?formato=json
+   - ALEAL (Alagoas):     https://sapl.al.al.leg.br/api/norma/normajuridica/...
+   - ALE-RO (Rondônia):   https://sapl.al.ro.leg.br/api/norma/normajuridica/...
+   - ALE-RR (Roraima):    https://sapl.al.rr.leg.br/api/norma/normajuridica/...
+4. Banco Central do Brasil — Multi-Séries SGS (1619, 24369, 13522, 29037):
+   https://api.bcb.gov.br/dados/serie/bcdata.sgs.{serie}/dados/ultimos/1?formato=json
+5. IBGE — Agregados v3 / PNAD Contínua (Desocupação 6381/4099 e Gini 7435/10681):
+   https://servicodados.ibge.gov.br/api/v3/agregados/...
+6. Transferegov — Execução Descentralizada Federal (TED):
+   https://api.transferegov.gestao.gov.br/ted/plano_acao?limit=5
+7. Ministério da Saúde — DataSUS (CNES):
+   https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?limit=1&offset=0
 """
 
 from __future__ import annotations
@@ -27,8 +36,7 @@ import hashlib
 import json
 import pathlib
 import sys
-import urllib.error
-import urllib.request
+import time
 from typing import Any
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -42,7 +50,25 @@ PROPOSTAS_PATH = ROOT / "web" / "public" / "data" / "propostas.json"
 
 CAMARA_API = "https://dadosabertos.camara.leg.br/api/v2/proposicoes"
 SENADO_API = "https://legis.senado.leg.br/dadosabertos/processo"
-BCB_SM_API = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1619/dados/ultimos/1?formato=json"
+BCB_SGS_SERIES = {
+    "salarioMinimoBCB": 1619,
+    "desocupacaoBCB": 24369,
+    "ipca12mBCB": 13522,
+    "endividamentoFamiliasBCB": 29037,
+}
+IBGE_DESOCUPACAO_URL = (
+    "https://servicodados.ibge.gov.br/api/v3/agregados/6381/periodos/-1/variaveis/4099?localidades=N1%5Ball%5D"
+)
+IBGE_GINI_URL = (
+    "https://servicodados.ibge.gov.br/api/v3/agregados/7435/periodos/-1/variaveis/10681?localidades=N1%5Ball%5D"
+)
+TRANSFEREGOV_TED_URL = "https://api.transferegov.gestao.gov.br/ted/plano_acao?limit=5"
+DATASUS_CNES_URL = "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos?limit=1&offset=0"
+
+METODO_ATUALIZACAO = (
+    "Multi-esfera (Câmara Federal Proposições/Votações + Senado/Congresso + "
+    "Assembleias Estaduais SAPL/ALMG + BCB SGS + IBGE PNAD + Transferegov TED + DataSUS CNES)"
+)
 
 HEADERS = {
     "Accept": "application/json",
@@ -64,7 +90,7 @@ APIS_AGRUPADAS = [
         "esfera": "Nacional",
         "endpointBase": "https://dadosabertos.camara.leg.br/api/v2/proposicoes",
         "docsUrl": "https://dadosabertos.camara.leg.br/swagger/api.html",
-        "descricao": "Tramitação em tempo real de Projetos de Lei (PL), Projetos de Lei Complementar (PLP) e PECs na Câmara Federal.",
+        "descricao": "Tramitação em tempo real e deliberações de Plenário/Comissões de PLs, PLPs, MPs e PECs na Câmara Federal.",
     },
     {
         "id": "assembleias-estaduais",
@@ -72,15 +98,39 @@ APIS_AGRUPADAS = [
         "esfera": "Estadual",
         "endpointBase": "https://sapl.al.{uf}.leg.br/api/norma/normajuridica/ | https://dadosabertos.almg.gov.br/ws/",
         "docsUrl": "https://www12.senado.leg.br/interlegis/produtos/sapl",
-        "descricao": "Leis ordinárias, leis complementares e proposições estaduais nas Assembleias Legislativas (PI, PB, AM, TO, MG, AC).",
+        "descricao": "Leis ordinárias, leis complementares e proposições estaduais nas Assembleias Legislativas de 9 UFs (PI, PB, AM, TO, MG, AC, AL, RO, RR).",
     },
     {
         "id": "bcb-sgs",
-        "nome": "Banco Central do Brasil (SGS)",
+        "nome": "Banco Central do Brasil (Multi-Séries SGS)",
         "esfera": "Nacional",
-        "endpointBase": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1619/dados",
+        "endpointBase": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.{serie}/dados",
         "docsUrl": "https://dadosabertos.bcb.gov.br/",
-        "descricao": "Série histórica oficial do Salário Mínimo vigente e indicadores econômicos federais.",
+        "descricao": "Séries históricas oficiais do Salário Mínimo (1619), Desocupação (24369), IPCA 12m (13522) e Endividamento familiar (29037).",
+    },
+    {
+        "id": "ibge-pnad",
+        "nome": "IBGE — Agregados v3 (PNAD Contínua)",
+        "esfera": "Nacional",
+        "endpointBase": "https://servicodados.ibge.gov.br/api/v3/agregados",
+        "docsUrl": "https://servicodados.ibge.gov.br/api/docs/agregados?versao=3",
+        "descricao": "Indicadores sociais e de mercado de trabalho da PNAD Contínua (Taxa de Desocupação trimestral e Índice de Gini).",
+    },
+    {
+        "id": "transferegov-ted",
+        "nome": "Transferegov — Execução Descentralizada (TED)",
+        "esfera": "Nacional",
+        "endpointBase": "https://api.transferegov.gestao.gov.br/ted/plano_acao",
+        "docsUrl": "https://docs.api.transferegov.gestao.gov.br/",
+        "descricao": "Monitoramento de planos de ação descentralizados federais (TED) em ciência, tecnologia e educação pública.",
+    },
+    {
+        "id": "datasus-cnes",
+        "nome": "Ministério da Saúde — DataSUS (CNES)",
+        "esfera": "Nacional",
+        "endpointBase": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos",
+        "docsUrl": "https://apidadosabertos.saude.gov.br/v1/",
+        "descricao": "Verificação operacional e base nacional de estabelecimentos de saúde ativos no Cadastro Nacional (CNES/SUS).",
     },
 ]
 
@@ -514,7 +564,7 @@ def PROPOSTAS_SEMENTE() -> list[dict[str, Any]]:
             "dataUltimaTramitacao": "2023-07-31",
         },
 
-        # ==================== ESCALA ESTADUAL (8 PROPOSTAS/LEIS NAS ASSEMBLEIAS LEGISLATIVAS) ====================
+        # ==================== ESCALA ESTADUAL (12 PROPOSTAS/LEIS NAS ASSEMBLEIAS LEGISLATIVAS) ====================
         {
             "id": "est-pi-alimentacao",
             "num": "17",
@@ -699,6 +749,98 @@ def PROPOSTAS_SEMENTE() -> list[dict[str, Any]]:
             "ultimaTramitacao": "Institui o Plano de Carreira, Cargos e Remuneração para os Servidores Públicos Estaduais.",
             "dataUltimaTramitacao": "2023-01-01",
         },
+        {
+            "id": "est-al-saneamento-casal",
+            "num": "25",
+            "esfera": "estadual",
+            "uf": "AL",
+            "casaLegislativa": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
+            "titulo": "Proteção Funcional dos Trabalhadores do Saneamento Público — CASAL (Alagoas)",
+            "eixo": "Economia e Trabalho",
+            "status": "cumprida",
+            "progresso": 100,
+            "regraAutomatica": "estadual_sapl",
+            "overrideManual": False,
+            "promessa": "Assegurar proteção trabalhista e continuidade funcional aos empregados públicos da Companhia de Saneamento de Alagoas diante de reestruturações operacionais.",
+            "metaIndicador": "Lei Ordinária Estadual nº 10.115/2026 aprovada e promulgada na Assembleia Legislativa de Alagoas (ALEAL).",
+            "fonteAcompanhamento": "API Dados Abertos ALEAL (SAPL/Interlegis) · Norma #4143",
+            "proposicaoCodigo": "Lei Estadual nº 10.115/2026 (AL)",
+            "apiEstadualUrl": "https://sapl.al.al.leg.br/api/norma/normajuridica/4143/?format=json",
+            "urlFonte": "https://sapl.al.al.leg.br/norma/4143",
+            "situacaoCamara": "Norma Jurídica Estadual Vigente",
+            "normaGerada": "LEI ORDINARIA nº 10.115, de 17 de novembro de 2026",
+            "ultimaTramitacao": "Proteção funcional dos empregados públicos da Companhia de Saneamento de Alagoas (CASAL).",
+            "dataUltimaTramitacao": "2026-11-17",
+        },
+        {
+            "id": "est-ro-regularizacao-ambiental",
+            "num": "26",
+            "esfera": "estadual",
+            "uf": "RO",
+            "casaLegislativa": "Assembleia Legislativa do Estado de Rondônia (ALE-RO)",
+            "titulo": "Normas Complementares ao Programa de Regularização Ambiental (Rondônia)",
+            "eixo": "Clima e Amazônia",
+            "status": "cumprida",
+            "progresso": 100,
+            "regraAutomatica": "estadual_sapl",
+            "overrideManual": False,
+            "promessa": "Regulamentar diretrizes estaduais de recomposição florestal e regularização ambiental na Amazônia Ocidental.",
+            "metaIndicador": "Lei Ordinária Estadual nº 6.325/2026 vigente e publicada pela Assembleia Legislativa de Rondônia (ALE-RO).",
+            "fonteAcompanhamento": "API Dados Abertos ALE-RO (SAPL/Interlegis) · Norma #13400",
+            "proposicaoCodigo": "Lei Estadual nº 6.325/2026 (RO)",
+            "apiEstadualUrl": "https://sapl.al.ro.leg.br/api/norma/normajuridica/13400/?format=json",
+            "urlFonte": "https://sapl.al.ro.leg.br/norma/13400",
+            "situacaoCamara": "Norma Jurídica Estadual Vigente",
+            "normaGerada": "Lei ordinária nº 6.325, de 26 de janeiro de 2026",
+            "ultimaTramitacao": "Normas complementares ao Programa de Regularização Ambiental no Estado de Rondônia.",
+            "dataUltimaTramitacao": "2026-01-26",
+        },
+        {
+            "id": "est-rr-glicemia-sus",
+            "num": "27",
+            "esfera": "estadual",
+            "uf": "RR",
+            "casaLegislativa": "Assembleia Legislativa do Estado de Roraima (ALE-RR)",
+            "titulo": "Monitoramento Digital Contínuo de Glicemia na Rede Pública de Saúde (Roraima)",
+            "eixo": "Social e Saúde",
+            "status": "cumprida",
+            "progresso": 100,
+            "regraAutomatica": "estadual_sapl",
+            "overrideManual": False,
+            "promessa": "Fornecer sensores digitais contínuos de glicemia e acompanhamento especializado pelo SUS no extremo norte da Amazônia.",
+            "metaIndicador": "Lei Ordinária Estadual nº 2.425/2026 aprovada pela Assembleia Legislativa de Roraima (ALE-RR).",
+            "fonteAcompanhamento": "API Dados Abertos ALE-RR (SAPL/Interlegis) · Norma #5473",
+            "proposicaoCodigo": "Lei Estadual nº 2.425/2026 (RR)",
+            "apiEstadualUrl": "https://sapl.al.rr.leg.br/api/norma/normajuridica/5473/?format=json",
+            "urlFonte": "https://sapl.al.rr.leg.br/norma/5473",
+            "situacaoCamara": "Norma Jurídica Estadual Vigente",
+            "normaGerada": "Lei Ordinária nº 2.425, de 30 de novembro de 2026",
+            "ultimaTramitacao": "Monitoramento digital contínuo de glicemia na rede pública estadual de saúde de Roraima.",
+            "dataUltimaTramitacao": "2026-11-30",
+        },
+        {
+            "id": "est-rr-apoio-psicopedagogico",
+            "num": "28",
+            "esfera": "estadual",
+            "uf": "RR",
+            "casaLegislativa": "Assembleia Legislativa do Estado de Roraima (ALE-RR)",
+            "titulo": "Programa Estadual de Apoio Psicopedagógico e Terapêutico nas Escolas (Roraima)",
+            "eixo": "Educação e Ciência",
+            "status": "cumprida",
+            "progresso": 100,
+            "regraAutomatica": "estadual_sapl",
+            "overrideManual": False,
+            "promessa": "Implementar atendimento psicopedagógico e terapêutico multiprofissional para estudantes da educação básica pública em Roraima.",
+            "metaIndicador": "Lei Ordinária Estadual nº 2.428/2026 sancionada na Assembleia Legislativa de Roraima (ALE-RR).",
+            "fonteAcompanhamento": "API Dados Abertos ALE-RR (SAPL/Interlegis) · Norma #5476",
+            "proposicaoCodigo": "Lei Estadual nº 2.428/2026 (RR)",
+            "apiEstadualUrl": "https://sapl.al.rr.leg.br/api/norma/normajuridica/5476/?format=json",
+            "urlFonte": "https://sapl.al.rr.leg.br/norma/5476",
+            "situacaoCamara": "Norma Jurídica Estadual Vigente",
+            "normaGerada": "Lei Ordinária nº 2.428, de 30 de novembro de 2026",
+            "ultimaTramitacao": "Institui o Programa Estadual de Apoio Psicopedagógico e Terapêutico nas escolas públicas de Roraima.",
+            "dataUltimaTramitacao": "2026-11-30",
+        },
     ]
 
 
@@ -734,20 +876,22 @@ def carregar_dados() -> dict[str, Any]:
             if s["id"] in existentes_por_id:
                 ex = existentes_por_id[s["id"]]
                 merged = {**s, **ex}
-                # Preserva os metadados novos da semente (senadoId, esfera, uf, casaLegislativa, apiEstadualUrl)
+                # Preserva os metadados canônicos da semente
                 for campo_novo in ("esfera", "uf", "casaLegislativa", "senadoId", "urlSenado", "apiEstadualUrl", "num"):
                     if campo_novo in s:
                         merged[campo_novo] = s[campo_novo]
                 combinadas.append(merged)
             else:
                 combinadas.append(s)
+        atual["metodoAtualizacao"] = METODO_ATUALIZACAO
         atual["apisAgrupadas"] = APIS_AGRUPADAS
+        atual.setdefault("indicadoresOficiais", {})
         atual["propostas"] = combinadas
         return atual
 
     return {
         "atualizadoEm": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "metodoAtualizacao": "Multi-esfera (Câmara Federal + Senado/Congresso + Assembleias Estaduais SAPL/ALMG + BCB SGS)",
+        "metodoAtualizacao": METODO_ATUALIZACAO,
         "apisAgrupadas": APIS_AGRUPADAS,
         "indicadoresOficiais": {},
         "propostas": semente,
@@ -819,6 +963,72 @@ def consultar_camara(camara_id: int) -> dict[str, str] | None:
         return None
 
 
+def consultar_votacoes_camara(camara_id: int) -> dict[str, Any] | None:
+    url = f"{CAMARA_API}/{camara_id}/votacoes"
+    payload = fetch_json(url, headers=HEADERS, timeout=15, retries=3, backoff_factor=1.0)
+    if not payload or not isinstance(payload, dict):
+        return None
+    try:
+        dados = payload.get("dados")
+        if not isinstance(dados, list):
+            return None
+        total = len(dados)
+        if total == 0:
+            return {
+                "totalVotacoesCamara": 0,
+                "ultimaVotacaoCamara": "Sem votações nominais ou simbólicas registradas no endpoint da Câmara.",
+                "urlVotacoesCamara": url,
+            }
+
+        escolhida: dict[str, Any] | None = None
+        # 1) Preferência: votação no Plenário (PLEN) com placar ("Sim:") na descrição
+        for v in dados:
+            orgao = str(v.get("siglaOrgao") or "").strip().upper()
+            desc = str(v.get("descricao") or "")
+            if orgao == "PLEN" and "Sim:" in desc:
+                escolhida = v
+                break
+        # 2) Fallback: votação aprovada no Plenário (PLEN)
+        if escolhida is None:
+            for v in dados:
+                orgao = str(v.get("siglaOrgao") or "").strip().upper()
+                desc = str(v.get("descricao") or "")
+                if orgao == "PLEN" and (v.get("aprovacao") == 1 or "aprovad" in desc.lower()):
+                    escolhida = v
+                    break
+        # 3) Fallback: mais recente em PLEN
+        if escolhida is None:
+            for v in dados:
+                if str(v.get("siglaOrgao") or "").strip().upper() == "PLEN":
+                    escolhida = v
+                    break
+        # 4) Fallback geral: deliberação aprovada em comissão ou primeiro registro
+        if escolhida is None:
+            for v in dados:
+                desc = str(v.get("descricao") or "")
+                if v.get("aprovacao") == 1 or "aprovad" in desc.lower():
+                    escolhida = v
+                    break
+        if escolhida is None:
+            escolhida = dados[0]
+
+        orgao_str = str(escolhida.get("siglaOrgao") or "Câmara").strip()
+        data_str = str(escolhida.get("data") or "")[:10]
+        desc_limpa = " ".join(str(escolhida.get("descricao") or "Deliberação registrada.").split())
+        resumo = f"{orgao_str} ({data_str}): {desc_limpa}" if data_str else f"{orgao_str}: {desc_limpa}"
+        if len(resumo) > 150:
+            resumo = resumo[:147].rstrip() + "..."
+
+        return {
+            "totalVotacoesCamara": total,
+            "ultimaVotacaoCamara": resumo,
+            "urlVotacoesCamara": url,
+        }
+    except Exception as exc:
+        print(f"  [aviso] Falha ao processar votações da Câmara ID {camara_id}: {exc}", file=sys.stderr)
+        return None
+
+
 def consultar_senado(senado_id: int) -> dict[str, str] | None:
     url = f"{SENADO_API}/{senado_id}"
     payload = fetch_json(url, headers=HEADERS, timeout=15, retries=3, backoff_factor=1.0)
@@ -875,7 +1085,7 @@ def consultar_api_estadual(url: str, regra: str) -> dict[str, str] | None:
                 "ementaOficial": ementa,
                 "normaGerada": "",
             }
-        # Padrão SAPL / Interlegis (ALEPI, ALPB, ALEAM, ALTO, ALEAC)
+        # Padrão SAPL / Interlegis (PI, PB, AM, TO, AC, AL, RO, RR)
         norma_str = (d.get("__str__") or "").strip()
         ementa = " ".join((d.get("ementa") or "").split())
         data_pub = (d.get("data") or "")[:10]
@@ -891,28 +1101,114 @@ def consultar_api_estadual(url: str, regra: str) -> dict[str, str] | None:
         return None
 
 
-def consultar_salario_minimo_bcb() -> dict[str, str] | None:
-    arr = fetch_json(BCB_SM_API, headers=HEADERS, timeout=15, retries=3, backoff_factor=1.0)
+def consultar_serie_bcb(codigo_serie: int) -> dict[str, str] | None:
+    url = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo_serie}/dados/ultimos/1?formato=json"
+    arr = fetch_json(url, headers=HEADERS, timeout=15, retries=3, backoff_factor=1.0)
     if arr and isinstance(arr, list):
         try:
             ultimo = arr[-1]
-            return {"data": ultimo.get("data", ""), "valor": ultimo.get("valor", "")}
+            data = str(ultimo.get("data") or "").strip()
+            valor = str(ultimo.get("valor") or "").strip()
+            if data and valor:
+                return {"data": data, "valor": valor}
         except Exception as exc:
-            print(f"  [aviso] Falha ao formatar registro do BCB SGS 1619: {exc}", file=sys.stderr)
+            print(f"  [aviso] Falha ao formatar registro do BCB SGS {codigo_serie}: {exc}", file=sys.stderr)
     return None
 
 
-def sincronizar_automaticamente(dados: dict[str, Any], forcar: bool = False) -> int:
-    alteracoes = 0
-    print("Iniciando varredura multi-esfera (Câmara Federal + Senado/Congresso + Assembleias Estaduais + BCB)...")
+def consultar_serie_ibge(url: str, rotulo: str) -> dict[str, str] | None:
+    arr = fetch_json(url, headers=HEADERS, timeout=15, retries=3, backoff_factor=1.0)
+    if arr and isinstance(arr, list):
+        try:
+            serie_dict = arr[0]["resultados"][0]["series"][0]["serie"]
+            if isinstance(serie_dict, dict) and serie_dict:
+                periodo, valor = next(reversed(serie_dict.items()))
+                return {"periodo": str(periodo), "valor": str(valor)}
+        except Exception as exc:
+            print(f"  [aviso] Falha ao processar indicador IBGE ({rotulo}): {exc}", file=sys.stderr)
+    return None
 
-    sm = consultar_salario_minimo_bcb()
-    if sm:
-        anterior_sm = dados.get("indicadoresOficiais", {}).get("salarioMinimoBCB")
-        if anterior_sm != sm:
-            dados.setdefault("indicadoresOficiais", {})["salarioMinimoBCB"] = sm
+
+def consultar_transferegov_ted() -> dict[str, Any] | None:
+    arr = fetch_json(TRANSFEREGOV_TED_URL, headers=HEADERS, timeout=15, retries=3, backoff_factor=1.0)
+    if isinstance(arr, list) and len(arr) > 0:
+        try:
+            primeiro = arr[0] if isinstance(arr[0], dict) else {}
+            orgao = str(primeiro.get("sigla_unidade_descentralizada") or "CNPq").strip()
+            return {
+                "amostraAtiva": len(arr),
+                "orgaoDestaque": orgao,
+            }
+        except Exception as exc:
+            print(f"  [aviso] Falha ao processar Transferegov TED: {exc}", file=sys.stderr)
+    return None
+
+
+def consultar_datasus_cnes() -> dict[str, Any] | None:
+    payload = fetch_json(DATASUS_CNES_URL, headers=HEADERS, timeout=15, retries=3, backoff_factor=1.0)
+    if isinstance(payload, dict):
+        try:
+            estab = payload.get("estabelecimentos")
+            if isinstance(estab, list) and len(estab) > 0:
+                codigo = estab[0].get("codigo_cnes")
+                return {
+                    "ativo": True,
+                    "amostraCodigoCnes": codigo,
+                }
+        except Exception as exc:
+            print(f"  [aviso] Falha ao processar DataSUS CNES: {exc}", file=sys.stderr)
+    return None
+
+
+def atualizar_indicadores_oficiais(dados: dict[str, Any]) -> int:
+    alteracoes = 0
+    ind = dados.setdefault("indicadoresOficiais", {})
+
+    for chave, serie_id in BCB_SGS_SERIES.items():
+        novo = consultar_serie_bcb(serie_id)
+        if novo:
+            if ind.get(chave) != novo:
+                ind[chave] = novo
+                alteracoes += 1
+            print(f"  [BCB SGS {serie_id}] {chave}: {novo['valor']} (ref. {novo['data']})")
+
+    desoc_pnad = consultar_serie_ibge(IBGE_DESOCUPACAO_URL, "PNAD Desocupacao 6381/4099")
+    if desoc_pnad:
+        if ind.get("desocupacaoPNAD") != desoc_pnad:
+            ind["desocupacaoPNAD"] = desoc_pnad
             alteracoes += 1
-        print(f"  [BCB SGS 1619] Salário mínimo vigente consultado: R$ {sm['valor']} (ref. {sm['data']})")
+        print(f"  [IBGE PNAD 6381] desocupacaoPNAD: {desoc_pnad['valor']}% (periodo {desoc_pnad['periodo']})")
+
+    gini_pnad = consultar_serie_ibge(IBGE_GINI_URL, "PNAD Gini 7435/10681")
+    if gini_pnad:
+        if ind.get("giniPNAD") != gini_pnad:
+            ind["giniPNAD"] = gini_pnad
+            alteracoes += 1
+        print(f"  [IBGE PNAD 7435] giniPNAD: {gini_pnad['valor']} (periodo {gini_pnad['periodo']})")
+
+    ted = consultar_transferegov_ted()
+    if ted:
+        if ind.get("transferegovTed") != ted:
+            ind["transferegovTed"] = ted
+            alteracoes += 1
+        print(f"  [Transferegov TED] amostraAtiva={ted['amostraAtiva']} | orgaoDestaque={ted['orgaoDestaque']}")
+
+    cnes = consultar_datasus_cnes()
+    if cnes:
+        if ind.get("datasusCnes") != cnes:
+            ind["datasusCnes"] = cnes
+            alteracoes += 1
+        print(f"  [DataSUS CNES] ativo={cnes['ativo']} | amostraCodigoCnes={cnes['amostraCodigoCnes']}")
+
+    return alteracoes
+
+
+def sincronizar_automaticamente(dados: dict[str, Any], forcar: bool = False) -> int:
+    print(
+        "Iniciando varredura multi-esfera nas 7 redes oficiais "
+        "(Câmara + Senado + ALs + BCB SGS + IBGE PNAD + Transferegov TED + DataSUS CNES)..."
+    )
+    alteracoes = atualizar_indicadores_oficiais(dados)
 
     for p in dados.get("propostas", []):
         antes_hash = p.get("sha256Verificacao")
@@ -924,6 +1220,9 @@ def sincronizar_automaticamente(dados: dict[str, Any], forcar: bool = False) -> 
             p.get("status"),
             p.get("progresso"),
             p.get("ementaOficial"),
+            p.get("totalVotacoesCamara"),
+            p.get("ultimaVotacaoCamara"),
+            p.get("urlVotacoesCamara"),
         )
 
         if p.get("esfera") == "estadual" and p.get("apiEstadualUrl"):
@@ -940,7 +1239,8 @@ def sincronizar_automaticamente(dados: dict[str, Any], forcar: bool = False) -> 
         else:
             camara_id = p.get("camaraId")
             if camara_id:
-                info_c = consultar_camara(int(camara_id))
+                cid_int = int(camara_id)
+                info_c = consultar_camara(cid_int)
                 if info_c:
                     p["situacaoCamara"] = info_c["situacaoCamara"]
                     p["ultimaTramitacao"] = info_c["ultimaTramitacao"]
@@ -948,6 +1248,14 @@ def sincronizar_automaticamente(dados: dict[str, Any], forcar: bool = False) -> 
                         p["dataUltimaTramitacao"] = info_c["dataUltimaTramitacao"]
                     if info_c.get("ementaOficial"):
                         p["ementaOficial"] = info_c["ementaOficial"]
+
+                time.sleep(0.15)
+                info_vot = consultar_votacoes_camara(cid_int)
+                if info_vot:
+                    p["totalVotacoesCamara"] = info_vot["totalVotacoesCamara"]
+                    p["ultimaVotacaoCamara"] = info_vot["ultimaVotacaoCamara"]
+                    p["urlVotacoesCamara"] = info_vot["urlVotacoesCamara"]
+                time.sleep(0.15)
 
             senado_id = p.get("senadoId")
             if senado_id:
@@ -979,20 +1287,24 @@ def sincronizar_automaticamente(dados: dict[str, Any], forcar: bool = False) -> 
             p.get("status"),
             p.get("progresso"),
             p.get("ementaOficial"),
+            p.get("totalVotacoesCamara"),
+            p.get("ultimaVotacaoCamara"),
+            p.get("urlVotacoesCamara"),
         )
         if antes_estado != depois_estado or antes_hash != p["sha256Verificacao"]:
             alteracoes += 1
 
         esfera_tag = f"{p.get('esfera', 'nacional').upper()}:{p.get('uf', 'BR')}"
+        vot_str = f" | votacoes={p.get('totalVotacoesCamara')}" if "totalVotacoesCamara" in p else ""
         print(
             f"  [{p['num']}] ({esfera_tag}) {p['id']} -> "
-            f"status={p['status']} ({p['progresso']}%) | sha256={p['sha256Verificacao'][:12]}..."
+            f"status={p['status']} ({p['progresso']}%){vot_str} | sha256={p['sha256Verificacao'][:12]}..."
         )
 
     if alteracoes > 0 or forcar or not PROPOSTAS_PATH.exists():
         dados["atualizadoEm"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         salvar_dados(dados)
-        print(f"Sincronização concluída ({alteracoes} propostas atualizadas em {PROPOSTAS_PATH}).")
+        print(f"Sincronização concluída ({alteracoes} registros atualizados em {PROPOSTAS_PATH}).")
     else:
         print("Sincronização concluída: nenhuma alteração detectada nas fontes oficiais.")
     return alteracoes
@@ -1050,10 +1362,14 @@ def listar_propostas(dados: dict[str, Any]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Agregador Multi-Esfera (Nacional e Estadual) de Propostas do VoVira.")
-    parser.add_argument("--auto", action="store_true", help="Sincroniza com Câmara, Senado/Congresso, Assembleias Estaduais e BCB.")
+    parser.add_argument(
+        "--auto",
+        action="store_true",
+        help="Sincroniza com Câmara, Senado/Congresso, Assembleias Estaduais, BCB, IBGE, Transferegov e DataSUS.",
+    )
     parser.add_argument("--force", action="store_true", help="Força gravação mesmo sem alterações.")
     parser.add_argument("--list", action="store_true", help="Lista todas as propostas nacionais e estaduais.")
-    parser.add_argument("--id", help="ID ou número (01..24) da proposta para atualização manual interna.")
+    parser.add_argument("--id", help="ID ou número (01..28) da proposta para atualização manual interna.")
     parser.add_argument(
         "--status",
         choices=["cumprida", "andamento", "nao_iniciada"],

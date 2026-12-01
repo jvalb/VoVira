@@ -22,6 +22,33 @@ export interface ApiAgrupada {
   descricao: string;
 }
 
+export interface SerieBCB {
+  data: string;
+  valor: string;
+}
+
+export interface SeriePNAD {
+  periodo: string;
+  valor: string;
+}
+
+export interface IndicadoresOficiais {
+  salarioMinimoBCB?: SerieBCB;
+  desocupacaoBCB?: SerieBCB;
+  ipca12mBCB?: SerieBCB;
+  endividamentoFamiliasBCB?: SerieBCB;
+  desocupacaoPNAD?: SeriePNAD;
+  giniPNAD?: SeriePNAD;
+  transferegovTed?: {
+    amostraAtiva: number;
+    orgaoDestaque: string;
+  };
+  datasusCnes?: {
+    ativo: boolean;
+    amostraCodigoCnes: number | string;
+  };
+}
+
 export interface Proposta {
   id: string;
   num: string;
@@ -50,6 +77,9 @@ export interface Proposta {
   ultimaTramitacao?: string;
   dataUltimaTramitacao?: string;
   ementaOficial?: string;
+  totalVotacoesCamara?: number;
+  ultimaVotacaoCamara?: string;
+  urlVotacoesCamara?: string;
   sha256Verificacao?: string;
 }
 
@@ -70,6 +100,7 @@ const STATUS_LABEL: Record<StatusProposta, string> = {
 
 export const PROPOSTAS: Proposta[] = propostasData.propostas as Proposta[];
 export const APIS_AGRUPADAS: ApiAgrupada[] = (propostasData.apisAgrupadas ?? []) as ApiAgrupada[];
+const INDICADORES_INICIAIS: IndicadoresOficiais = (propostasData.indicadoresOficiais ?? {}) as IndicadoresOficiais;
 
 function formatarDataCurta(iso?: string): string {
   if (!iso) return "";
@@ -78,8 +109,25 @@ function formatarDataCurta(iso?: string): string {
   return `${d[2]}/${d[1]}/${d[0]}`;
 }
 
+function formatarNumeroBr(val?: string, casas = 2): string {
+  if (!val) return "—";
+  const num = Number(val);
+  if (!Number.isFinite(num)) return val;
+  return num.toLocaleString("pt-BR", {
+    minimumFractionDigits: casas,
+    maximumFractionDigits: casas,
+  });
+}
+
+function formatarPeriodoPnad(periodo?: string): string {
+  if (!periodo) return "";
+  if (periodo.length === 6) return `${periodo.slice(4, 6)}/${periodo.slice(0, 4)}`;
+  return periodo;
+}
+
 export default function MonitorPropostas() {
   const [propostas, setPropostas] = useState<Proposta[]>(PROPOSTAS);
+  const [indicadores, setIndicadores] = useState<IndicadoresOficiais>(INDICADORES_INICIAIS);
   const [atualizadoEm, setAtualizadoEm] = useState<string>(propostasData.atualizadoEm);
   const [esferaAtiva, setEsferaAtiva] = useState<"Todas" | EsferaProposta>("Todas");
   const [eixoAtivo, setEixoAtivo] = useState<"Todos" | EixoProposta>("Todos");
@@ -93,6 +141,9 @@ export default function MonitorPropostas() {
       .then((payload) => {
         if (!ativo || !payload || !Array.isArray(payload.propostas)) return;
         setPropostas(payload.propostas as Proposta[]);
+        if (payload.indicadoresOficiais) {
+          setIndicadores(payload.indicadoresOficiais as IndicadoresOficiais);
+        }
         if (payload.atualizadoEm) setAtualizadoEm(payload.atualizadoEm);
       })
       .catch(() => {
@@ -131,12 +182,12 @@ export default function MonitorPropostas() {
           <p className="eyebrow eyebrow-esc">02 · Monitor Popular · Escala Nacional & Estadual</p>
           <h2 id="propostas-titulo">Monitoramento de propostas e legislação</h2>
           <p className="secao-sub">
-            Acompanhamento unificado em escala <strong>Nacional</strong> (Senado Federal, Congresso Nacional e Câmara dos Deputados) e <strong>Estadual</strong> (Assembleias Legislativas Estaduais via SAPL/Interlegis e ALMG), com verificação automatizada de veracidade e hash SHA-256 por proposição.
+            Acompanhamento unificado em escala <strong>Nacional</strong> (Senado Federal, Congresso Nacional e Câmara dos Deputados) e <strong>Estadual</strong> (Assembleias Legislativas em 9 UFs via SAPL/Interlegis e ALMG), cruzado com indicadores do BCB, IBGE PNAD, Transferegov e DataSUS, com verificação automatizada de veracidade e hash SHA-256 por proposição.
           </p>
           <div className="propostas-sync-linha">
             <p className="propostas-sync-info">
               <span className="sync-ponto" aria-hidden="true" />
-              Veracidade auditada (Senado + Câmara + ALs Estaduais + BCB) · Última checagem:{" "}
+              Veracidade auditada em {APIS_AGRUPADAS.length} redes oficiais · Última checagem:{" "}
               <strong>{formatarDataCurta(atualizadoEm)}</strong>
             </p>
             <button
@@ -174,7 +225,7 @@ export default function MonitorPropostas() {
         <div className="apis-painel" role="region" aria-label="APIs oficiais agrupadas">
           <div className="apis-painel-cab">
             <strong>Central de Dados Abertos Legislativos e Executivos (Nacional & Estadual)</strong>
-            <span>Todas as proposições abaixo são validadas por testes automatizados de veracidade contra estas fontes primárias:</span>
+            <span>Todas as proposições e indicadores abaixo são validados por testes automatizados de veracidade contra estas fontes primárias:</span>
           </div>
           <ul className="apis-grade">
             {APIS_AGRUPADAS.map((api) => (
@@ -195,6 +246,45 @@ export default function MonitorPropostas() {
           </ul>
         </div>
       )}
+
+      <div className="indicadores-oficiais-faixa" role="region" aria-label="Indicadores oficiais em tempo real">
+        <div className="ind-card">
+          <span className="ind-rotulo">Salário Mínimo (BCB 1619)</span>
+          <strong className="ind-valor">R$ {formatarNumeroBr(indicadores.salarioMinimoBCB?.valor, 2)}</strong>
+          <small className="ind-ref">Ref. {indicadores.salarioMinimoBCB?.data || "—"}</small>
+        </div>
+        <div className="ind-card">
+          <span className="ind-rotulo">Desocupação (PNAD / BCB)</span>
+          <strong className="ind-valor">{formatarNumeroBr(indicadores.desocupacaoPNAD?.valor || indicadores.desocupacaoBCB?.valor, 1)}%</strong>
+          <small className="ind-ref">
+            Ref. {formatarPeriodoPnad(indicadores.desocupacaoPNAD?.periodo) || indicadores.desocupacaoBCB?.data || "—"}
+          </small>
+        </div>
+        <div className="ind-card">
+          <span className="ind-rotulo">IPCA 12 meses (BCB 13522)</span>
+          <strong className="ind-valor">{formatarNumeroBr(indicadores.ipca12mBCB?.valor, 2)}%</strong>
+          <small className="ind-ref">Ref. {indicadores.ipca12mBCB?.data || "—"}</small>
+        </div>
+        <div className="ind-card">
+          <span className="ind-rotulo">Endividamento Famílias (BCB)</span>
+          <strong className="ind-valor">{formatarNumeroBr(indicadores.endividamentoFamiliasBCB?.valor, 2)}%</strong>
+          <small className="ind-ref">Ref. {indicadores.endividamentoFamiliasBCB?.data || "—"}</small>
+        </div>
+        <div className="ind-card">
+          <span className="ind-rotulo">Índice de Gini (IBGE PNAD)</span>
+          <strong className="ind-valor">{formatarNumeroBr(indicadores.giniPNAD?.valor, 3)}</strong>
+          <small className="ind-ref">Ano {indicadores.giniPNAD?.periodo || "—"}</small>
+        </div>
+        <div className="ind-card">
+          <span className="ind-rotulo">Execução & Saúde (TED / CNES)</span>
+          <strong className="ind-valor">
+            {indicadores.datasusCnes?.ativo ? "CNES Ativo" : "CNES —"}
+          </strong>
+          <small className="ind-ref">
+            TED {indicadores.transferegovTed?.orgaoDestaque || "Federal"} ({indicadores.transferegovTed?.amostraAtiva ?? 0} planos)
+          </small>
+        </div>
+      </div>
 
       <div className="filtros-barra" role="region" aria-label="Filtros de propostas">
         <div className="filtro-grupo">
@@ -315,6 +405,13 @@ export default function MonitorPropostas() {
                     </p>
                   )}
 
+                  {!isEstadual && p.ultimaVotacaoCamara && (
+                    <div className="pt-votacao">
+                      <strong>Votação na Câmara ({p.totalVotacoesCamara ?? 0} registros):</strong>{" "}
+                      <span>{p.ultimaVotacaoCamara}</span>
+                    </div>
+                  )}
+
                   <div className="pt-links">
                     {p.urlFonte && (
                       <a
@@ -334,6 +431,16 @@ export default function MonitorPropostas() {
                         className="pt-link"
                       >
                         Processo no Senado (JSON) ↗
+                      </a>
+                    )}
+                    {!isEstadual && p.urlVotacoesCamara && (
+                      <a
+                        href={p.urlVotacoesCamara}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="pt-link"
+                      >
+                        Votações na Câmara (JSON) ↗
                       </a>
                     )}
                     {isEstadual && p.apiEstadualUrl && (
