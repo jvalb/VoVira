@@ -1,10 +1,38 @@
 {
-  "atualizadoEm": "2026-11-14T16:49:44Z",
-  "metodoAtualizacao": "hibrido (API Dados Abertos da Câmara + BCB SGS + curadoria interna)",
+  "atualizadoEm": "2026-12-01T23:00:31Z",
+  "metodoAtualizacao": "Multi-esfera (Câmara Federal Proposições/Votações + Senado/Congresso + Assembleias Estaduais SAPL/ALMG + BCB SGS + IBGE PNAD + Transferegov TED + DataSUS CNES)",
   "indicadoresOficiais": {
     "salarioMinimoBCB": {
       "data": "01/12/2026",
       "valor": "1621.00"
+    },
+    "desocupacaoBCB": {
+      "data": "01/10/2026",
+      "valor": "5.1"
+    },
+    "ipca12mBCB": {
+      "data": "01/10/2026",
+      "valor": "4.63"
+    },
+    "endividamentoFamiliasBCB": {
+      "data": "01/09/2026",
+      "valor": "50.02"
+    },
+    "desocupacaoPNAD": {
+      "periodo": "202610",
+      "valor": "5.1"
+    },
+    "giniPNAD": {
+      "periodo": "2025",
+      "valor": "0.511"
+    },
+    "transferegovTed": {
+      "amostraAtiva": 5,
+      "orgaoDestaque": "CNPq"
+    },
+    "datasusCnes": {
+      "ativo": true,
+      "amostraCodigoCnes": 19
     }
   },
   "propostas": [
@@ -34,7 +62,10 @@
       "ultimaTramitacao": "Recebimento do Ofício nº 1229/2025 (SF) que comunica restituição ao Senado Federal pela Presidência da República do autógrafo do projeto de lei sancionado.",
       "dataUltimaTramitacao": "2025-12-01",
       "ementaOficial": "Altera a legislação do imposto sobre a renda para instituir a redução do imposto devido nas bases de cálculo mensal e anual e a tributação mínima para as pessoas físicas que auferem altas rendas, e dá outras providências.",
-      "sha256Verificacao": "3b4c1b3c08b3a0817bc782c7aaff53ec6109fa14a45dde89db86f162f4df9bb1"
+      "sha256Verificacao": "3b4c1b3c08b3a0817bc782c7aaff53ec6109fa14a45dde89db86f162f4df9bb1",
+      "totalVotacoesCamara": 38,
+      "ultimaVotacaoCamara": "PLEN (2025-10-01): Aprovada a Subemenda Substitutiva Global ao Projeto de Lei nº 1.087, de 2025, adotada pelo relator da Comissão Especial. Sim: 49...",
+      "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2487436/votacoes"
     },
     {
       "id": "salario-minimo",
@@ -62,7 +93,10 @@
       "ultimaTramitacao": "Recebido Ofício nº 285/2023-CN que comunica término de prazo para edição de decreto legislativo - MPV 1172/2023.",
       "dataUltimaTramitacao": "2023-10-31",
       "ementaOficial": "Dispõe sobre o valor do salário mínimo a vigorar a partir de 1º de maio de 2023.\r\n\r\nNOVA EMENTA: Define o valor do salário mínimo a partir de 1º de maio de 2023; estabelece a política de valorização permanente do salário mínimo a vigorar a partir de 1º de janeiro de 2024; e altera os valores da tabela mensal do Imposto sobre a Renda da Pessoa Física de que trata o art. 1º da Lei nº 11.482, de 31 de maio de 2007, e os valores de dedução previstos no art. 4º da Lei nº 9.250, de 26 de dezembro de 1995.",
-      "sha256Verificacao": "a7bb7aa8655885ce058d6b5dc870ecc53a74a11513ddc5e97c7beca9e4b1a385"
+      "sha256Verificacao": "a7bb7aa8655885ce058d6b5dc870ecc53a74a11513ddc5e97c7beca9e4b1a385",
+      "totalVotacoesCamara": 8,
+      "ultimaVotacaoCamara": "PLEN (2023-08-23): Aprovada a Medida Provisória nº 1.172, de 2023, na forma do Projeto de Lei de Conversão, ressalvados os destaques. Sim: 439; não...",
+      "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2359135/votacoes"
     },
     {
       "id": "escala-6x1",
@@ -91,7 +125,10 @@
       "ultimaTramitacao": "Transformado na Emenda Constitucional 141/2026. DOU 16/10/2026 PÁG 02 COL 02 - Edição Extra A.",
       "dataUltimaTramitacao": "2026-10-16",
       "ementaOficial": "Altera o Art. 7º inciso XII da constituição Federal, reduzindo a jornada de trabalho a 36 horas semanais em 10 anos.",
-      "sha256Verificacao": "9a9937f19438789285b332854039475b68659df93c86a75ed48741bf76b47483"
+      "sha256Verificacao": "9a9937f19438789285b332854039475b68659df93c86a75ed48741bf76b47483",
+      "totalVotacoesCamara": 123,
+      "ultimaVotacaoCamara": "PLEN (2026-05-27): Aprovada, em segundo turno, a Proposta de Emenda à Constituição n° 221, de 2019. . Sim: 461; Não: 19; Total: 480.",
+      "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2233802/votacoes"
     },
     {
       "id": "mapa-da-fome",
@@ -120,7 +157,10 @@
       "ultimaTramitacao": "Recebido Ofício n. 233/2023-CN que comunica o término de prazo para edição de decreto legislativo - MPV 1164/2023.",
       "dataUltimaTramitacao": "2023-08-22",
       "ementaOficial": "Institui o Programa Bolsa Família e altera a Lei nº 8.742, de 7 de dezembro de 1993, que dispõe sobre a organização da Assistência Social, e a Lei nº 10.820, de 17 de dezembro de 2003, que dispõe sobre a autorização para desconto em folha de pagamento.\r\n\r\nNOVA EMENTA: Institui o Programa Bolsa Família; altera a Lei nº 8.742, de 7 de dezembro de 1993 (Lei Orgânica da Assistência Social), a Lei nº 10.820, de 17 de dezembro de 2003, que dispõe sobre a autorização para desconto em folha de pagamento, e a Lei nº 10.779, de 25 de novembro de 2003; e revoga dispositivos das Leis nºs 14.284, de 29 de dezembro de 2021, e 14.342, de 18 de maio de 2022, e a Medida Provisória nº 1.155, de 1º de janeiro de 2023.",
-      "sha256Verificacao": "0465328ec0505fd5f420ec2b3eefa99f81cc1526bba68ed4d334862378697671"
+      "sha256Verificacao": "0465328ec0505fd5f420ec2b3eefa99f81cc1526bba68ed4d334862378697671",
+      "totalVotacoesCamara": 12,
+      "ultimaVotacaoCamara": "PLEN (2023-05-30): Rejeitada a Emenda de Comissão nº 98. Sim: 159; não: 270; total: 429.",
+      "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2349947/votacoes"
     },
     {
       "id": "especialistas-sus",
@@ -149,7 +189,10 @@
       "ultimaTramitacao": "Recebido Ofício n. 246/2023-CN que comunica término de prazo para edição de decreto legislativo - MPV 1165/2023.",
       "dataUltimaTramitacao": "2023-09-12",
       "ementaOficial": "Institui a Estratégia Nacional de Formação de Especialistas para a Saúde, no âmbito do Programa Mais Médicos, e altera a Lei nº 12.871, de 22 de outubro de 2013\r\n\r\nNOVA EMENTA: Institui a Estratégia Nacional de Formação de Especialistas para a Saúde no âmbito do Programa Mais Médicos; e altera as Leis nºs 12.871, de 22 de outubro de 2013, 13.959, de 18 de dezembro de 2019, e 13.958, de 18 de dezembro de 2019, para criar novos incentivos e regras no âmbito do Projeto Mais Médicos para o Brasil e do Exame Nacional de Revalidação de Diplomas Médicos Expedidos por Instituição de Educação Superior Estrangeira (Revalida) e para transformar a Agência para o Desenvolvimento da Atenção Primária à Saúde (Adaps) em Agência Brasileira de Apoio à Gestão do SUS (AGSUS).",
-      "sha256Verificacao": "29c2e4ed42e88f71acc3cfceaf93f6e4c8998d0d7cfe9f232298adf16522bbd5"
+      "sha256Verificacao": "29c2e4ed42e88f71acc3cfceaf93f6e4c8998d0d7cfe9f232298adf16522bbd5",
+      "totalVotacoesCamara": 8,
+      "ultimaVotacaoCamara": "PLEN (2023-06-14): Aprovada a Medida Provisória nº 1.165 de 2023, na forma do Projeto de Lei de Conversão, ressalvados os destaques. Sim: 353; não:...",
+      "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2351990/votacoes"
     },
     {
       "id": "minha-casa",
@@ -178,7 +221,10 @@
       "ultimaTramitacao": "Recebido Ofício n. 245/2023-CN que comunica término de prazo para edição de decreto legislativo - MPV 1162/2023.",
       "dataUltimaTramitacao": "2023-09-12",
       "ementaOficial": "Dispõe sobre o Programa Minha Casa, Minha Vida, altera a Lei nº 6.015, de 31 de dezembro de 1973, a Lei nº 8.677, de 13 de julho de 1993, a Lei nº 9.514, de 20 de novembro de 1997, a Lei nº 10.188, de 12 de fevereiro de 2001, a Lei nº 11.977, de 7 de julho de 2009, a Lei nº 14.063, de 23 de setembro de 2020, e a Lei nº 14.382, de 27 de junho de 2022.\r\n\r\nNOVA EMENTA: Dispõe sobre o Programa Minha Casa, Minha Vida, altera o Decreto-Lei nº 3.365, de 21 de junho de 1941, a Lei nº 4.591, de 16 de dezembro de 1964, a Lei nº 6.015, de 31 de dezembro de 1973, a Lei nº 6.766, de 19 de dezembro de 1979, a Lei nº 8.036, de 11 de maio de 1990, a Lei nº 8.677, de 13 de julho de 1993, a Lei nº 9.472, de 16 de julho de 1997, a Lei nº 9.514, de 20 de novembro de 1997, a Lei nº 10.188, de 12 de fevereiro de 2001, a Lei nº 10.406, de 10 de janeiro de 2002, a Lei nº 10.931, de 2 de agosto de 2004, a Lei nº 11.977, de 7 de julho de 2009, a Lei nº 12.462, de 4 de agosto de 2011, a Lei nº 13.105, de 16 de março de 2015, a Lei nº 13.465, de 14 de julho de 2017, a Lei nº 14.063, de 23 de setembro de 2020, a Lei nº 14.133, de 1º de abril de 2021, a Lei nº 14.300, de 6 de janeiro de 2022, e a Lei nº 14.382, de 27 de junho de 2022.",
-      "sha256Verificacao": "8b8003ebffb2c04aa001bd89a18e4cc1a23e4c9d2902b1bde844bac4045fee29"
+      "sha256Verificacao": "8b8003ebffb2c04aa001bd89a18e4cc1a23e4c9d2902b1bde844bac4045fee29",
+      "totalVotacoesCamara": 10,
+      "ultimaVotacaoCamara": "PLEN (2023-06-07): Aprovada a Redação Final assinada pelo Relator, Dep. Marangoni (União-SP).",
+      "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2348811/votacoes"
     },
     {
       "id": "pe-de-meia",
@@ -207,7 +253,10 @@
       "ultimaTramitacao": "Remessa do Ofício nº  583/2024/PS-GSE ao Senado Federal, informando restituição de autógrafo sancionado.",
       "dataUltimaTramitacao": "2024-10-29",
       "ementaOficial": "Dispõe sobre os contratos especiais de estágio de aprendizagem destinados a pessoas com transtorno do espectro autista.\r\n\r\nNOVA EMENTA: Altera a Lei nº 13.667, de 17 de maio de 2018, para estabelecer medidas que favoreçam a inserção de pessoas com transtorno do espectro autista no mercado de trabalho",
-      "sha256Verificacao": "e241ad217e3ce921b2967f37c6e4e60b9d754872bc312b4aff3c8aaab60cf417"
+      "sha256Verificacao": "e241ad217e3ce921b2967f37c6e4e60b9d754872bc312b4aff3c8aaab60cf417",
+      "totalVotacoesCamara": 12,
+      "ultimaVotacaoCamara": "PLEN (2024-09-11): Rejeitado o Requerimento. Sim: 4; Não: 329; Total: 333.",
+      "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2408709/votacoes"
     },
     {
       "id": "reajuste-ciencia",
@@ -235,7 +284,10 @@
       "ultimaTramitacao": "Recebimento do Ofício nº  77/2021 (CN) informando restituição ao Senado Federal de autógrafo de partes vetadas de Projeto de Lei Complementar promulgado.",
       "dataUltimaTramitacao": "2021-04-07",
       "ementaOficial": "Altera a Lei Complementar nº 101, de 4 de maio de 2000, para vedar a limitação de empenho e movimentação financeira das despesas relativas à inovação e ao desenvolvimento científico e tecnológico custeadas por fundo criado para tal finalidade, e a Lei nº 11.540, de 12 de novembro de 2007, para modificar a natureza e as fontes de receitas do Fundo Nacional de Desenvolvimento Científico e Tecnológico (FNDCT), incluir programas desenvolvidos por organizações sociais entre as instituições que podem acessar os recursos do FNDCT.",
-      "sha256Verificacao": "abd619a2e766d121b4e6f23044cf44f87158cd696d627c56a58a7f9bd0b7698e"
+      "sha256Verificacao": "abd619a2e766d121b4e6f23044cf44f87158cd696d627c56a58a7f9bd0b7698e",
+      "totalVotacoesCamara": 2,
+      "ultimaVotacaoCamara": "PLEN (2020-12-17): Aprovado o Projeto de Lei Complementar nº 135, de 2020. Sim: 385; não: 18; abstenção: 2; total; 405.",
+      "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2262099/votacoes"
     },
     {
       "id": "desmatamento-zero",
@@ -264,7 +316,10 @@
       "ultimaTramitacao": "Recebido Ofício nº 106/2024-CN que comunica que foi mantido o veto parcial aposto ao PLV 12/2023 - MPV 1154/2023.",
       "dataUltimaTramitacao": "2024-05-21",
       "ementaOficial": "Estabelece a organização básica dos órgãos da Presidência da República e dos Ministérios.\r\n\r\nNOVA EMENTA: Estabelece a organização básica dos órgãos da Presidência da República e dos Ministérios; altera as Leis nºs 9.984, de 17 de julho de 2000, 9.433, de 8 de janeiro de 1997, 8.001, de 13 de março de 1990, 14.204, de 16 de setembro de 2021, 11.445, de 5 de janeiro de 2007, 13.334, de 13 de setembro de 2016, 12.897, de 18 de dezembro de 2013, 8.745, de 9 de dezembro de 1993, 9.069, de 29 de junho de 1995, e 10.668, de 14 de maio de 2003; e revoga dispositivos das Leis nºs 13.844, de 18 de junho de 2019, 13.901, de 11 de novembro de 2019, 14.261, de 16 de dezembro de 2021, e as Leis nºs 8.028, de 12 de abril de 1990, e 14.074, de 14 de outubro de 2020.",
-      "sha256Verificacao": "a1305e3a0881cbc8011735f721e6435243e85c8449eef57dc7d98db756ae4235"
+      "sha256Verificacao": "a1305e3a0881cbc8011735f721e6435243e85c8449eef57dc7d98db756ae4235",
+      "totalVotacoesCamara": 12,
+      "ultimaVotacaoCamara": "PLEN (2023-05-31): Rejeitada a Emenda de Comissão nº 14. Sim: 182; não: ; 243; abstenção: 2; total: 427.",
+      "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2345493/votacoes"
     },
     {
       "id": "transicao-ecologica",
@@ -293,7 +348,10 @@
       "ultimaTramitacao": "Remessa do Ofício nº 648/2024/PS-GSE ao Senado Federal, informando restituição de autógrafo sancionado.",
       "dataUltimaTramitacao": "2024-12-17",
       "ementaOficial": "Estabelece redução de tributos para produtos adequados à economia verde de baixo carbono.\r\n\r\nNOVA EMENTA: Institui o Sistema Brasileiro de Comércio de Emissões de Gases de Efeito Estufa (SBCE); e altera as Leis nºs 12.187, de 29 de dezembro de 2009, 12.651, de 25 de maio de 2012 (Código Florestal), 6.385, de 7 de dezembro de 1976, 11.033, de 21 de dezembro de 2004, e 6.015, de 31 de dezembro de 1973 (Lei de Registros Públicos).",
-      "sha256Verificacao": "dff89bf464f8d89c9ac7ab096e3106ac509521c2b47bf205cd7997002a970416"
+      "sha256Verificacao": "dff89bf464f8d89c9ac7ab096e3106ac509521c2b47bf205cd7997002a970416",
+      "totalVotacoesCamara": 40,
+      "ultimaVotacaoCamara": "PLEN (2024-11-19): Aprovado o Substitutivo do Senado Federal ao Projeto de Lei nº 2.148, de 2015, com exceção do art. 56. Sim: 336; Não: 38; Absten...",
+      "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/1548579/votacoes"
     },
     {
       "id": "cesta-basica-zero",
@@ -322,7 +380,10 @@
       "ultimaTramitacao": "Recebido Ofício nº 610/2025-SF que comunica a restituição de autógrafo do veto parcial ao PL 68/2024 (Veto nº 7/2025), promulgado.",
       "dataUltimaTramitacao": "2025-07-07",
       "ementaOficial": "Institui o Imposto sobre Bens e Serviços - IBS, a Contribuição Social sobre Bens e Serviços - CBS e o Imposto Seletivo - IS e dá outras providências.",
-      "sha256Verificacao": "b88cb328bb0bcdc7fb5649a8c8578f15442c964b7b766aa646e51561f8b687e8"
+      "sha256Verificacao": "b88cb328bb0bcdc7fb5649a8c8578f15442c964b7b766aa646e51561f8b687e8",
+      "totalVotacoesCamara": 31,
+      "ultimaVotacaoCamara": "PLEN (2024-12-17): Aprovada a Emenda de Redação n° 2. Sim: 314; Não: 117; Abstenção: 1; Total: 432.",
+      "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2430143/votacoes"
     },
     {
       "id": "soberania-digital",
@@ -350,7 +411,10 @@
       "ultimaTramitacao": "Apensação da proposição PL 4302/2026 à proposição PL 1523/2026.",
       "dataUltimaTramitacao": "2026-11-13",
       "ementaOficial": "Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.",
-      "sha256Verificacao": "25ea2578165f541769cccb06553cf765a8d0ca9bdd539116f38e4a973645a4a5"
+      "sha256Verificacao": "25ea2578165f541769cccb06553cf765a8d0ca9bdd539116f38e4a973645a4a5",
+      "totalVotacoesCamara": 164,
+      "ultimaVotacaoCamara": "SECAP(SGM) (2026-02-11): Deferido o requerimento REQ 5786/2025 , nos termos do artigo 104, caput, do RICD",
+      "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2487262/votacoes"
     },
     {
       "id": "igualdade-salarial",
@@ -378,7 +442,10 @@
       "ultimaTramitacao": "Apresentação do DOC n. 516/2023 (Ofício do Senado Federal), pelo Senado Federal, que \"Comunica restituição do PL 1085/2023 sancionado (Of 566/2023-SF)\".",
       "dataUltimaTramitacao": "2023-07-06",
       "ementaOficial": "Dispõe sobre a igualdade salarial e remuneratória entre mulheres e homens para o exercício de mesma função e altera a Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943.",
-      "sha256Verificacao": "34bf04d4eac95c2cd4819a382af5bf2a4c04181f7f6d067a9a11b51ab77e064c"
+      "sha256Verificacao": "34bf04d4eac95c2cd4819a382af5bf2a4c04181f7f6d067a9a11b51ab77e064c",
+      "totalVotacoesCamara": 3,
+      "ultimaVotacaoCamara": "PLEN (2023-05-04): Aprovada a Subemenda Substitutiva Global ao Projeto de Lei nº 1.085, de 2023, adotada pela relatora da Comissão de Defesa dos Di...",
+      "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2351179/votacoes"
     },
     {
       "id": "desenrola-brasil",
@@ -406,7 +473,10 @@
       "ultimaTramitacao": "Recebido Ofício nº Of 974/2023-SF que comunica restituição do PL 2685/2022, sancionado.",
       "dataUltimaTramitacao": "2023-10-11",
       "ementaOficial": "Institui o Programa Nacional de Renegociação das Dívidas das Famílias – ReFamília e estabelece a necessidade de imposição de limite aos juros cobrados na modalidade cartão de crédito rotativo.\n\r\n\r\nNOVA EMENTA: Institui o Programa Emergencial de Renegociação de Dívidas de Pessoas Físicas Inadimplentes - Desenrola Brasil; estabelece normas para facilitação de acesso a crédito e mitigação de riscos de inadimplemento e de superendividamento de pessoas físicas; altera a Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943, e as Leis nºs 10.406, de 10 de janeiro de 2002 (Código Civil), 10.522, de 19 de julho de 2002 e 12.087, de 11 de novembro de 2009; e revoga dispositivo da Lei nº 4.737, de 15 de julho de 1965 (Código Eleitoral), e a Medida Provisória nº 1.176, de 5 de junho de 2023.",
-      "sha256Verificacao": "e7a8ff52c316ab0fd3fb582aaff53359d2559be2fc7bfe2817fc209f02b58f9e"
+      "sha256Verificacao": "e7a8ff52c316ab0fd3fb582aaff53359d2559be2fc7bfe2817fc209f02b58f9e",
+      "totalVotacoesCamara": 9,
+      "ultimaVotacaoCamara": "PLEN (2023-09-05): Rejeitada a Emenda de Plenário nº 8. Sim: 135; não: 261; total: 396.",
+      "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2336393/votacoes"
     },
     {
       "id": "combustivel-do-futuro",
@@ -435,7 +505,10 @@
       "ultimaTramitacao": "Recebido Ofício nº 137/2025 do Congresso Nacional), que comunica a Apreciação de Veto pelo Congresso Nacional (PL 528-2020).",
       "dataUltimaTramitacao": "2025-06-30",
       "ementaOficial": "Altera as Leis nº 13.033, de 24 de setembro de 2014, e nº 9.478, de 6 de agosto de 1997.\r\n\r\nNOVA EMENTA: Dispõe sobre a promoção da mobilidade sustentável de baixo carbono e a captura e a estocagem geológica de dióxido de carbono; institui o Programa Nacional de Combustível Sustentável de Aviação (ProBioQAV), o Programa Nacional de Diesel Verde (PNDV) e o Programa Nacional de Descarbonização do Produtor e Importador de Gás Natural e de Incentivo ao Biometano; altera as Leis nºs 9.478, de 6 de agosto de 1997, 9.847, de 26 de outubro de 1999, 8.723, de 28 de outubro de 1993, e 13.033, de 24 de setembro de 2014; e revoga dispositivo da Lei nº 10.438, de 26 de abril de 2002.",
-      "sha256Verificacao": "99cec64b1856da8f5c4464a7c6ebf4f6249886d1719156c5b48286a112a15f3c"
+      "sha256Verificacao": "99cec64b1856da8f5c4464a7c6ebf4f6249886d1719156c5b48286a112a15f3c",
+      "totalVotacoesCamara": 29,
+      "ultimaVotacaoCamara": "PLEN (2024-09-11): Rejeitado o Requerimento. Sim: 22; Não: 309; Abstenção: 2; Total: 333.",
+      "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2238434/votacoes"
     },
     {
       "id": "ensino-integral",
@@ -463,7 +536,10 @@
       "ultimaTramitacao": "Recebido Ofício nº 366/2023-CN que comunica manutenção do veto aposto ao PL 2617/2023.",
       "dataUltimaTramitacao": "2023-12-21",
       "ementaOficial": "Institui o Programa Escola em Tempo Integral e altera a Lei nº 11.273, de 6 de fevereiro de 2006.\r\n\r\nNOVA EMENTA: Institui o Programa Escola em Tempo Integral; e altera as Leis nºs 11.273, de 6 de fevereiro de 2006, 13.415, de 16 de fevereiro de 2017, e 14.172, de 10 de junho de 2021.",
-      "sha256Verificacao": "8bc98aee825243cfc74639340a0ced3fbdf6b42d94807f76a847526a54d5223a"
+      "sha256Verificacao": "8bc98aee825243cfc74639340a0ced3fbdf6b42d94807f76a847526a54d5223a",
+      "totalVotacoesCamara": 3,
+      "ultimaVotacaoCamara": "PLEN (2023-07-03): Aprovada a Redação Final assinada pelo relator Mendonça Filho (UNIÃO/PE).",
+      "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2362716/votacoes"
     },
     {
       "id": "est-pi-alimentacao",
@@ -664,6 +740,106 @@
       "dataUltimaTramitacao": "2023-01-01",
       "ementaOficial": "“INSTITUI O PLANO DE CARREIRA, CARGOS E REMUNERAÇÃO PARA OS SERVIDORES PÚBLICOS DA SECRETARIA DE ESTADO DE SAÚDE E SANEAMENTO DO ESTADO DO ACRE E DÁ OUTRAS PROVIDÊNCIAS.”",
       "sha256Verificacao": "d10ee8368b4000efed5f62f511400f75b274d5acbee00e245e6d206d46350d70"
+    },
+    {
+      "id": "est-al-saneamento-casal",
+      "num": "25",
+      "esfera": "estadual",
+      "uf": "AL",
+      "casaLegislativa": "Assembleia Legislativa do Estado de Alagoas (ALEAL)",
+      "titulo": "Proteção Funcional dos Trabalhadores do Saneamento Público — CASAL (Alagoas)",
+      "eixo": "Economia e Trabalho",
+      "status": "cumprida",
+      "progresso": 100,
+      "regraAutomatica": "estadual_sapl",
+      "overrideManual": false,
+      "promessa": "Assegurar proteção trabalhista e continuidade funcional aos empregados públicos da Companhia de Saneamento de Alagoas diante de reestruturações operacionais.",
+      "metaIndicador": "Lei Ordinária Estadual nº 10.115/2026 aprovada e promulgada na Assembleia Legislativa de Alagoas (ALEAL).",
+      "fonteAcompanhamento": "API Dados Abertos ALEAL (SAPL/Interlegis) · Norma #4143",
+      "proposicaoCodigo": "Lei Estadual nº 10.115/2026 (AL)",
+      "apiEstadualUrl": "https://sapl.al.al.leg.br/api/norma/normajuridica/4143/?format=json",
+      "urlFonte": "https://sapl.al.al.leg.br/norma/4143",
+      "situacaoCamara": "Norma Jurídica Estadual Vigente",
+      "normaGerada": "LEI ORDINARIA nº 10.115, de 17 de novembro de 2026",
+      "ultimaTramitacao": "DISPÕE SOBRE MEDIDAS DE PROTEÇÃO E CONTINUIDADE FUNCIONAL AOS EMPREGADOS DA CAMPANHA DE SANEAMENTO DO ESTADO DE ALAGOAS- CASAL, EM CASO DE EXTINÇÃO, PRIVATIZAÇÃ",
+      "dataUltimaTramitacao": "2026-11-17",
+      "ementaOficial": "DISPÕE SOBRE MEDIDAS DE PROTEÇÃO E CONTINUIDADE FUNCIONAL AOS EMPREGADOS DA CAMPANHA DE SANEAMENTO DO ESTADO DE ALAGOAS- CASAL, EM CASO DE EXTINÇÃO, PRIVATIZAÇÃO, CONCESSÃO OU ALIENAÇÃO DO CONTROLE ACIONÁRIO, E DÁ OUTRAS PROVIDÊNCIAS.",
+      "sha256Verificacao": "af9b3d101f116a0d631de08bdab67449a41129a2e70a992490d052db794e5cbc"
+    },
+    {
+      "id": "est-ro-regularizacao-ambiental",
+      "num": "26",
+      "esfera": "estadual",
+      "uf": "RO",
+      "casaLegislativa": "Assembleia Legislativa do Estado de Rondônia (ALE-RO)",
+      "titulo": "Normas Complementares ao Programa de Regularização Ambiental (Rondônia)",
+      "eixo": "Clima e Amazônia",
+      "status": "cumprida",
+      "progresso": 100,
+      "regraAutomatica": "estadual_sapl",
+      "overrideManual": false,
+      "promessa": "Regulamentar diretrizes estaduais de recomposição florestal e regularização ambiental na Amazônia Ocidental.",
+      "metaIndicador": "Lei Ordinária Estadual nº 6.325/2026 vigente e publicada pela Assembleia Legislativa de Rondônia (ALE-RO).",
+      "fonteAcompanhamento": "API Dados Abertos ALE-RO (SAPL/Interlegis) · Norma #13400",
+      "proposicaoCodigo": "Lei Estadual nº 6.325/2026 (RO)",
+      "apiEstadualUrl": "https://sapl.al.ro.leg.br/api/norma/normajuridica/13400/?format=json",
+      "urlFonte": "https://sapl.al.ro.leg.br/norma/13400",
+      "situacaoCamara": "Norma Jurídica Estadual Vigente",
+      "normaGerada": "Lei ordinária nº 6.325, de 26 de janeiro de 2026",
+      "ultimaTramitacao": "Dispõe sobre as normas complementares ao Programa de Regularização Ambiental no Estado de Rondônia.",
+      "dataUltimaTramitacao": "2026-01-26",
+      "ementaOficial": "Dispõe sobre as normas complementares ao Programa de Regularização Ambiental no Estado de Rondônia.",
+      "sha256Verificacao": "c95aad46170db3c0a62b09fafeb3b996af03b3940f79bcbfba037edcab5a7f78"
+    },
+    {
+      "id": "est-rr-glicemia-sus",
+      "num": "27",
+      "esfera": "estadual",
+      "uf": "RR",
+      "casaLegislativa": "Assembleia Legislativa do Estado de Roraima (ALE-RR)",
+      "titulo": "Monitoramento Digital Contínuo de Glicemia na Rede Pública de Saúde (Roraima)",
+      "eixo": "Social e Saúde",
+      "status": "cumprida",
+      "progresso": 100,
+      "regraAutomatica": "estadual_sapl",
+      "overrideManual": false,
+      "promessa": "Fornecer sensores digitais contínuos de glicemia e acompanhamento especializado pelo SUS no extremo norte da Amazônia.",
+      "metaIndicador": "Lei Ordinária Estadual nº 2.425/2026 aprovada pela Assembleia Legislativa de Roraima (ALE-RR).",
+      "fonteAcompanhamento": "API Dados Abertos ALE-RR (SAPL/Interlegis) · Norma #5473",
+      "proposicaoCodigo": "Lei Estadual nº 2.425/2026 (RR)",
+      "apiEstadualUrl": "https://sapl.al.rr.leg.br/api/norma/normajuridica/5473/?format=json",
+      "urlFonte": "https://sapl.al.rr.leg.br/norma/5473",
+      "situacaoCamara": "Norma Jurídica Estadual Vigente",
+      "normaGerada": "Lei Ordinária nº 2.425, de 30 de novembro de 2026",
+      "ultimaTramitacao": "Institui o programa de monitoramento digital contínuo de glicemia no Estado de Roraima, com o fornecimento de aparelho digital de medição e sensor de controle g",
+      "dataUltimaTramitacao": "2026-11-30",
+      "ementaOficial": "Institui o programa de monitoramento digital contínuo de glicemia no Estado de Roraima, com o fornecimento de aparelho digital de medição e sensor de controle glicêmico, para os pacientes com idade entre 4 (quatro) e 17 (dezessete) anos com Diabetes Mellitus (tipo 1 e 2), aprimorando o monitoramento evitando a hipoglicemia das crianças e adolescentes em todo o Estado.",
+      "sha256Verificacao": "d2e3d29ec283eef1c688f3410af98513c0a481ffc6aa28340e3ca0c14f482012"
+    },
+    {
+      "id": "est-rr-apoio-psicopedagogico",
+      "num": "28",
+      "esfera": "estadual",
+      "uf": "RR",
+      "casaLegislativa": "Assembleia Legislativa do Estado de Roraima (ALE-RR)",
+      "titulo": "Programa Estadual de Apoio Psicopedagógico e Terapêutico nas Escolas (Roraima)",
+      "eixo": "Educação e Ciência",
+      "status": "cumprida",
+      "progresso": 100,
+      "regraAutomatica": "estadual_sapl",
+      "overrideManual": false,
+      "promessa": "Implementar atendimento psicopedagógico e terapêutico multiprofissional para estudantes da educação básica pública em Roraima.",
+      "metaIndicador": "Lei Ordinária Estadual nº 2.428/2026 sancionada na Assembleia Legislativa de Roraima (ALE-RR).",
+      "fonteAcompanhamento": "API Dados Abertos ALE-RR (SAPL/Interlegis) · Norma #5476",
+      "proposicaoCodigo": "Lei Estadual nº 2.428/2026 (RR)",
+      "apiEstadualUrl": "https://sapl.al.rr.leg.br/api/norma/normajuridica/5476/?format=json",
+      "urlFonte": "https://sapl.al.rr.leg.br/norma/5476",
+      "situacaoCamara": "Norma Jurídica Estadual Vigente",
+      "normaGerada": "Lei Ordinária nº 2.428, de 30 de novembro de 2026",
+      "ultimaTramitacao": "Estabelece as diretrizes para a implementação do Programa Estadual de Apoio Psicopedagógico e Terapêutico para Crianças com Transtorno do Espectro Autista (TEA)",
+      "dataUltimaTramitacao": "2026-11-30",
+      "ementaOficial": "Estabelece as diretrizes para a implementação do Programa Estadual de Apoio Psicopedagógico e Terapêutico para Crianças com Transtorno do Espectro Autista (TEA) de Baixa Renda no âmbito de Roraima e dá outras providênciais.",
+      "sha256Verificacao": "812f67836b608b13557daa71ed4cccc839ca524d16626c7ae7e4fed7fbb7edfd"
     }
   ],
   "apisAgrupadas": [
@@ -681,7 +857,7 @@
       "esfera": "Nacional",
       "endpointBase": "https://dadosabertos.camara.leg.br/api/v2/proposicoes",
       "docsUrl": "https://dadosabertos.camara.leg.br/swagger/api.html",
-      "descricao": "Tramitação em tempo real de Projetos de Lei (PL), Projetos de Lei Complementar (PLP) e PECs na Câmara Federal."
+      "descricao": "Tramitação em tempo real e deliberações de Plenário/Comissões de PLs, PLPs, MPs e PECs na Câmara Federal."
     },
     {
       "id": "assembleias-estaduais",
@@ -689,15 +865,39 @@
       "esfera": "Estadual",
       "endpointBase": "https://sapl.al.{uf}.leg.br/api/norma/normajuridica/ | https://dadosabertos.almg.gov.br/ws/",
       "docsUrl": "https://www12.senado.leg.br/interlegis/produtos/sapl",
-      "descricao": "Leis ordinárias, leis complementares e proposições estaduais nas Assembleias Legislativas (PI, PB, AM, TO, MG, AC)."
+      "descricao": "Leis ordinárias, leis complementares e proposições estaduais nas Assembleias Legislativas de 9 UFs (PI, PB, AM, TO, MG, AC, AL, RO, RR)."
     },
     {
       "id": "bcb-sgs",
-      "nome": "Banco Central do Brasil (SGS)",
+      "nome": "Banco Central do Brasil (Multi-Séries SGS)",
       "esfera": "Nacional",
-      "endpointBase": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1619/dados",
+      "endpointBase": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.{serie}/dados",
       "docsUrl": "https://dadosabertos.bcb.gov.br/",
-      "descricao": "Série histórica oficial do Salário Mínimo vigente e indicadores econômicos federais."
+      "descricao": "Séries históricas oficiais do Salário Mínimo (1619), Desocupação (24369), IPCA 12m (13522) e Endividamento familiar (29037)."
+    },
+    {
+      "id": "ibge-pnad",
+      "nome": "IBGE — Agregados v3 (PNAD Contínua)",
+      "esfera": "Nacional",
+      "endpointBase": "https://servicodados.ibge.gov.br/api/v3/agregados",
+      "docsUrl": "https://servicodados.ibge.gov.br/api/docs/agregados?versao=3",
+      "descricao": "Indicadores sociais e de mercado de trabalho da PNAD Contínua (Taxa de Desocupação trimestral e Índice de Gini)."
+    },
+    {
+      "id": "transferegov-ted",
+      "nome": "Transferegov — Execução Descentralizada (TED)",
+      "esfera": "Nacional",
+      "endpointBase": "https://api.transferegov.gestao.gov.br/ted/plano_acao",
+      "docsUrl": "https://docs.api.transferegov.gestao.gov.br/",
+      "descricao": "Monitoramento de planos de ação descentralizados federais (TED) em ciência, tecnologia e educação pública."
+    },
+    {
+      "id": "datasus-cnes",
+      "nome": "Ministério da Saúde — DataSUS (CNES)",
+      "esfera": "Nacional",
+      "endpointBase": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos",
+      "docsUrl": "https://apidadosabertos.saude.gov.br/v1/",
+      "descricao": "Verificação operacional e base nacional de estabelecimentos de saúde ativos no Cadastro Nacional (CNES/SUS)."
     }
   ]
 }

@@ -21,9 +21,9 @@ function recomputarHash(p: Record<string, unknown>): string {
 }
 
 describe("propostas.json — veracidade das propostas nacionais (Câmara/Senado/Congresso) e estaduais (ALs)", () => {
-  it("declara as 4 redes de APIs oficiais agrupadas com endpoints governamentais (.leg.br / .gov.br)", () => {
+  it("declara as 7 redes de APIs oficiais agrupadas com endpoints governamentais (.leg.br / .gov.br)", () => {
     expect(Array.isArray(propostasData.apisAgrupadas)).toBe(true);
-    expect(propostasData.apisAgrupadas).toHaveLength(4);
+    expect(propostasData.apisAgrupadas).toHaveLength(7);
 
     const ids = propostasData.apisAgrupadas.map((a) => a.id);
     expect(ids).toEqual([
@@ -31,6 +31,9 @@ describe("propostas.json — veracidade das propostas nacionais (Câmara/Senado/
       "camara-federal",
       "assembleias-estaduais",
       "bcb-sgs",
+      "ibge-pnad",
+      "transferegov-ted",
+      "datasus-cnes",
     ]);
 
     for (const api of propostasData.apisAgrupadas) {
@@ -38,14 +41,14 @@ describe("propostas.json — veracidade das propostas nacionais (Câmara/Senado/
     }
   });
 
-  it("contém 24 propostas (16 nacionais bicamerais e 8 estaduais) com hashes SHA-256 íntegros", () => {
+  it("contém 28 propostas (16 nacionais bicamerais e 12 estaduais) com hashes SHA-256 íntegros", () => {
     expect(propostasData.atualizadoEm).toBeTruthy();
-    expect(propostasData.propostas).toHaveLength(24);
+    expect(propostasData.propostas).toHaveLength(28);
 
     const nacionais = propostasData.propostas.filter((p) => p.esfera === "nacional");
     const estaduais = propostasData.propostas.filter((p) => p.esfera === "estadual");
     expect(nacionais).toHaveLength(16);
-    expect(estaduais).toHaveLength(8);
+    expect(estaduais).toHaveLength(12);
 
     const idsVistos = new Set<string>();
     for (const p of propostasData.propostas) {
@@ -63,7 +66,7 @@ describe("propostas.json — veracidade das propostas nacionais (Câmara/Senado/
     }
   });
 
-  it("valida rastreabilidade bicameral (Câmara + Senado/Congresso) em 100% das propostas nacionais", () => {
+  it("valida rastreabilidade bicameral (Câmara + Senado/Congresso) e votações em 100% das propostas nacionais", () => {
     const nacionais = propostasData.propostas.filter((p) => p.esfera === "nacional");
     for (const p of nacionais) {
       expect(p.uf).toBe("BR");
@@ -73,11 +76,15 @@ describe("propostas.json — veracidade das propostas nacionais (Câmara/Senado/
       expect(p.senadoId).toBeGreaterThan(100000);
       expect(p.urlFonte).toMatch(/^https:\/\/www\.camara\.leg\.br\/proposicoesWeb\/fichadetramitacao\?idProposicao=\d+$/);
       expect(p.urlSenado).toMatch(/^https:\/\/legis\.senado\.leg\.br\/dadosabertos\/processo\/\d+$/);
+      expect(typeof p.totalVotacoesCamara).toBe("number");
+      expect(p.totalVotacoesCamara).toBeGreaterThan(0);
+      expect(p.ultimaVotacaoCamara?.trim().length).toBeGreaterThan(10);
+      expect(p.urlVotacoesCamara).toMatch(/^https:\/\/dadosabertos\.camara\.leg\.br\/api\/v2\/proposicoes\/\d+\/votacoes$/);
     }
   });
 
   it("valida rastreabilidade nas Assembleias Legislativas Estaduais em 100% das propostas estaduais", () => {
-    const ufsValidas = new Set(["PI", "PB", "AM", "TO", "MG", "AC"]);
+    const ufsValidas = new Set(["PI", "PB", "AM", "TO", "MG", "AC", "AL", "RO", "RR"]);
     const estaduais = propostasData.propostas.filter((p) => p.esfera === "estadual");
     for (const p of estaduais) {
       expect(ufsValidas.has(p.uf)).toBe(true);
@@ -85,5 +92,18 @@ describe("propostas.json — veracidade das propostas nacionais (Câmara/Senado/
       expect(p.apiEstadualUrl).toMatch(/^https:\/\/(sapl\.al\.[a-z]{2}\.leg\.br|dadosabertos\.almg\.gov\.br)\//);
       expect(p.urlFonte).toMatch(/^https:\/\/(sapl\.al\.[a-z]{2}\.leg\.br|www\.almg\.gov\.br)\//);
     }
+  });
+
+  it("valida os indicadores oficiais integrados (BCB SGS, IBGE PNAD, Transferegov TED e DataSUS CNES)", () => {
+    const ind = propostasData.indicadoresOficiais as Record<string, unknown>;
+    expect(ind).toBeTruthy();
+    expect((ind.salarioMinimoBCB as { valor?: string })?.valor).toBeTruthy();
+    expect((ind.desocupacaoBCB as { valor?: string })?.valor).toBeTruthy();
+    expect((ind.ipca12mBCB as { valor?: string })?.valor).toBeTruthy();
+    expect((ind.endividamentoFamiliasBCB as { valor?: string })?.valor).toBeTruthy();
+    expect((ind.desocupacaoPNAD as { valor?: string; periodo?: string })?.valor).toBeTruthy();
+    expect((ind.giniPNAD as { valor?: string; periodo?: string })?.valor).toBeTruthy();
+    expect((ind.transferegovTed as { amostraAtiva?: number })?.amostraAtiva).toBeGreaterThan(0);
+    expect((ind.datasusCnes as { ativo?: boolean })?.ativo).toBe(true);
   });
 });

@@ -81,7 +81,7 @@ jobs:
             python3 pipeline/03_update_propostas.py --auto
           fi
 
-      - name: Executar auditoria automatizada de veracidade (TSE, IBGE, Câmara, Senado e ALs)
+      - name: Executar auditoria automatizada de veracidade nas 7 redes oficiais
         run: |
           python3 pipeline/04_verify_veracidade.py --live
 
@@ -95,7 +95,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nenhuma alteração nos dados de propostas."
           else
-            git commit -m "chore(propostas): atualizar status e tramitacao das propostas monitoradas [skip ci]"
+            git commit -m "chore(propostas): atualizar status, indicadores e tramitacao das propostas monitoradas"
             BRANCH="${GITHUB_REF_NAME:-main}"
             git pull --rebase origin "$BRANCH" || true
             git push origin HEAD:"$BRANCH"
