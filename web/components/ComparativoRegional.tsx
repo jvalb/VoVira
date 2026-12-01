@@ -4,6 +4,7 @@ import { useState } from "react";
 import { fInt, fPct, fPp } from "@/lib/format";
 import { DadosTurno, RegiaoComparativo, RegiaoId } from "@/lib/regioes";
 import { EKeyNacional } from "@/lib/types";
+import { cssVar } from "@/lib/useScrollReveal";
 
 type ModoComparativo = "t1_t2_2026" | "t2_2022_2026" | "t1_t2_2022";
 
@@ -27,11 +28,14 @@ export default function ComparativoRegional({ regioes }: { regioes: RegiaoCompar
   };
 
   const { base: chaveBase, comp: chaveComp, rBase: rotuloBase, rComp: rotuloComp } = configModo[modo];
+  const linhasUf = regioes
+    .filter((r) => regiaoAberta === "Todas" || r.id === regiaoAberta)
+    .flatMap((r) => r.ufs.map((u) => ({ regiaoNome: r.nome, u })));
 
   return (
     <section className="secao-editorial secao-escura" id="regioes" aria-labelledby="regioes-titulo">
       <div className="secao-cab">
-        <div>
+        <div data-reveal="">
           <p className="eyebrow">03 · Radiografia Territorial · TSE Oficial (Eleição 6258)</p>
           <h2 id="regioes-titulo">Comparativo por região: 1º e 2º turno</h2>
           <p className="secao-sub secao-sub-esc">
@@ -39,7 +43,7 @@ export default function ComparativoRegional({ regioes }: { regioes: RegiaoCompar
           </p>
         </div>
 
-        <div className="modo-comparativo-box">
+        <div className="modo-comparativo-box" data-reveal="" style={cssVar({ "--reveal-delay": "90ms" })}>
           <span className="filtro-rotulo filtro-rotulo-esc">Recorte eleitoral oficial (TSE)</span>
           <div className="seletor seletor-esc">
             <button
@@ -79,7 +83,12 @@ export default function ComparativoRegional({ regioes }: { regioes: RegiaoCompar
           const lulaLidera2 = d2.lula >= d2.oponente;
 
           return (
-            <article key={r.id} className={`regiao-card ${lulaLidera2 ? "regiao-lula" : "regiao-disputa"}`}>
+            <article
+              key={r.id}
+              className={`regiao-card ${lulaLidera2 ? "regiao-lula" : "regiao-disputa"}`}
+              data-reveal=""
+              style={cssVar({ "--reveal-delay": `${idx * 70}ms` })}
+            >
               <header className="regiao-card-topo">
                 <div>
                   <span className="regiao-idx">0{idx + 1} · {r.sigla}</span>
@@ -135,19 +144,19 @@ export default function ComparativoRegional({ regioes }: { regioes: RegiaoCompar
               <dl className="regiao-deltas">
                 <div>
                   <dt>Salto Lula (votos)</dt>
-                  <dd className={deltaLulaVotos >= 0 ? "delta-pos" : "delta-neg"}>
+                  <dd key={`${modo}-v`} className={`anim-lista-item ${deltaLulaVotos >= 0 ? "delta-pos" : "delta-neg"}`}>
                     {deltaLulaVotos >= 0 ? `+${fInt(deltaLulaVotos)}` : fInt(deltaLulaVotos)}
                   </dd>
                 </div>
                 <div>
                   <dt>Variação Lula (%)</dt>
-                  <dd className={deltaLulaPp >= 0 ? "delta-pos" : "delta-neg"}>
+                  <dd key={`${modo}-p`} className={`anim-lista-item ${deltaLulaPp >= 0 ? "delta-pos" : "delta-neg"}`}>
                     {fPp(deltaLulaPp)}
                   </dd>
                 </div>
                 <div>
                   <dt>Abstenção ({rotuloComp})</dt>
-                  <dd>
+                  <dd key={`${modo}-a`} className="anim-lista-item">
                     {fPct(m2.abstPct)} <small>({fPp(deltaAbstPp)})</small>
                   </dd>
                 </div>
@@ -158,7 +167,7 @@ export default function ComparativoRegional({ regioes }: { regioes: RegiaoCompar
       </div>
 
       <div className="uf-detalhe-box">
-        <div className="uf-detalhe-cab">
+        <div className="uf-detalhe-cab" data-reveal="">
           <div>
             <h3>Detalhamento por Estado (27 UFs · Totalização Oficial TSE)</h3>
             <p className="nota" style={{ color: "#d6cfcd", margin: 0 }}>
@@ -190,41 +199,37 @@ export default function ComparativoRegional({ regioes }: { regioes: RegiaoCompar
                 <th>Saldo {rotuloComp} (Lula − 22)</th>
               </tr>
             </thead>
-            <tbody>
-              {regioes
-                .filter((r) => regiaoAberta === "Todas" || r.id === regiaoAberta)
-                .flatMap((r) =>
-                  r.ufs.map((u) => {
-                    const u1 = u.eleicoes[chaveBase];
-                    const u2 = u.eleicoes[chaveComp];
-                    const mu1 = calcMetricas(u1);
-                    const mu2 = calcMetricas(u2);
-                    const dVotos = u2.lula - u1.lula;
-                    const dPp = mu2.lulaPct - mu1.lulaPct;
-                    const saldo2 = u2.lula - u2.oponente;
-                    return (
-                      <tr key={u.uf}>
-                        <th>
-                          <span className="uf">{u.uf}</span> {u.nome}
-                        </th>
-                        <td>{r.nome}</td>
-                        <td>
-                          <strong>{fPct(mu1.lulaPct)}</strong> <small>({fInt(u1.lula)})</small>
-                        </td>
-                        <td>
-                          <strong>{fPct(mu2.lulaPct)}</strong> <small>({fInt(u2.lula)})</small>
-                        </td>
-                        <td className={dVotos >= 0 ? "z-frente" : "z-atras"}>
-                          {dVotos >= 0 ? `+${fInt(dVotos)}` : fInt(dVotos)}
-                        </td>
-                        <td className={dPp >= 0 ? "z-frente" : "z-atras"}>{fPp(dPp)}</td>
-                        <td className={saldo2 >= 0 ? "z-frente" : "z-atras"}>
-                          {saldo2 >= 0 ? `+${fInt(saldo2)}` : fInt(saldo2)} ({fPp(mu2.difPp)})
-                        </td>
-                      </tr>
-                    );
-                  })
-                )}
+            <tbody key={`${modo}-${regiaoAberta}`}>
+              {linhasUf.map(({ regiaoNome, u }, idx) => {
+                const u1 = u.eleicoes[chaveBase];
+                const u2 = u.eleicoes[chaveComp];
+                const mu1 = calcMetricas(u1);
+                const mu2 = calcMetricas(u2);
+                const dVotos = u2.lula - u1.lula;
+                const dPp = mu2.lulaPct - mu1.lulaPct;
+                const saldo2 = u2.lula - u2.oponente;
+                return (
+                  <tr key={u.uf} className="anim-lista-item" style={cssVar({ "--idx": idx })}>
+                    <th>
+                      <span className="uf">{u.uf}</span> {u.nome}
+                    </th>
+                    <td>{regiaoNome}</td>
+                    <td>
+                      <strong>{fPct(mu1.lulaPct)}</strong> <small>({fInt(u1.lula)})</small>
+                    </td>
+                    <td>
+                      <strong>{fPct(mu2.lulaPct)}</strong> <small>({fInt(u2.lula)})</small>
+                    </td>
+                    <td className={dVotos >= 0 ? "z-frente" : "z-atras"}>
+                      {dVotos >= 0 ? `+${fInt(dVotos)}` : fInt(dVotos)}
+                    </td>
+                    <td className={dPp >= 0 ? "z-frente" : "z-atras"}>{fPp(dPp)}</td>
+                    <td className={saldo2 >= 0 ? "z-frente" : "z-atras"}>
+                      {saldo2 >= 0 ? `+${fInt(saldo2)}` : fInt(saldo2)} ({fPp(mu2.difPp)})
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { METRICS, MetricKey, ResumoApi, metricByKey } from "@/lib/client-data";
 import { RegiaoComparativo } from "@/lib/regioes";
 import { ELECTION_LABEL, EKey, Agg, Meta } from "@/lib/types";
+import { useScrollReveal } from "@/lib/useScrollReveal";
 import Busca from "./Busca";
 import ComparativoRegional from "./ComparativoRegional";
 import EsquerdaRadical from "./EsquerdaRadical";
@@ -41,6 +42,8 @@ export default function App({
   const [codigo, setCodigo] = useState<string | null>(null);
   const [foco, setFoco] = useState<{ codigo: string; n: number } | null>(null);
   const [secao, setSecao] = useState<SecaoAtiva>("inicio");
+
+  useScrollReveal();
 
   useEffect(() => {
     fetch("/api/resumo")
@@ -186,7 +189,7 @@ export default function App({
 
       <main className="grade" id="mapa">
         <section className="col-mapa" aria-label="Mapa">
-          <div className="mapa-cab">
+          <div className="mapa-cab" data-reveal="">
             <p className="eyebrow eyebrow-esc">05 · Consulta Direta por Município</p>
             <h2>Mapa Eleitoral & Indicadores</h2>
           </div>

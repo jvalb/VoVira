@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { cssVar } from "@/lib/useScrollReveal";
 
 export type VertenteEsquerda = "Socialista" | "Comunista" | "Progressista";
 
@@ -166,7 +167,7 @@ export default function EsquerdaRadical() {
   return (
     <section className="secao-editorial secao-clara" id="esquerda" aria-labelledby="esquerda-titulo">
       <div className="secao-cab">
-        <div>
+        <div data-reveal="">
           <p className="eyebrow eyebrow-esc">04 · Renovação Política e Horizonte Socialista</p>
           <h2 id="esquerda-titulo">Vozes da esquerda: socialistas, comunistas e progressistas</h2>
           <p className="secao-sub">
@@ -174,7 +175,7 @@ export default function EsquerdaRadical() {
           </p>
         </div>
 
-        <div className="manifesto-radical">
+        <div className="manifesto-radical" data-reveal="" style={cssVar({ "--reveal-delay": "90ms" })}>
           <strong>Por que a esquerda está se renovando?</strong>
           <p>
             Ir à raiz dos problemas significa superar o imobilismo fiscal e apresentar respostas concretas para a jornada de trabalho, a reindustrialização nacional e a qualidade dos serviços públicos.
@@ -182,7 +183,7 @@ export default function EsquerdaRadical() {
         </div>
       </div>
 
-      <div className="filtros-barra" role="region" aria-label="Filtrar por corrente política">
+      <div className="filtros-barra" data-reveal="" role="region" aria-label="Filtrar por corrente política">
         <div className="filtro-grupo">
           <span className="filtro-rotulo">Corrente política</span>
           <div className="seletor">
@@ -200,11 +201,11 @@ export default function EsquerdaRadical() {
         </div>
       </div>
 
-      <ul className="esquerda-grade">
-        {visiveis.map((p) => {
+      <ul className="esquerda-grade" key={vertente}>
+        {visiveis.map((p, idx) => {
           const aberto = !!expandido[p.id];
           return (
-            <li key={p.id} className="esquerda-card">
+            <li key={p.id} className="esquerda-card anim-lista-item" style={cssVar({ "--idx": idx })}>
               <div className="ec-topo">
                 <span className="ec-num">{p.num}</span>
                 <span className="ec-frente">{p.vertente}</span>
@@ -234,9 +235,17 @@ export default function EsquerdaRadical() {
                   onClick={() => toggleExpandido(p.id)}
                 >
                   <span>Tese e ruptura política</span>
-                  <span aria-hidden="true">{aberto ? "−" : "+"}</span>
+                  <span className="ec-btn-indicador" aria-hidden="true">{aberto ? "−" : "+"}</span>
                 </button>
-                {aberto && <p className="ec-radical-texto">{p.guinadaRadical}</p>}
+                <div
+                  className="painel-expansivel"
+                  data-aberto={aberto ? "true" : "false"}
+                  aria-hidden={!aberto}
+                >
+                  <div className="painel-expansivel-inner">
+                    <p className="ec-radical-texto">{p.guinadaRadical}</p>
+                  </div>
+                </div>
               </div>
             </li>
           );

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import propostasData from "@/public/data/propostas.json";
+import { cssVar } from "@/lib/useScrollReveal";
 
 export type EixoProposta =
   | "Economia e Trabalho"
@@ -178,7 +179,7 @@ export default function MonitorPropostas() {
   return (
     <section className="secao-editorial secao-clara" id="propostas" aria-labelledby="propostas-titulo">
       <div className="secao-cab">
-        <div>
+        <div data-reveal="">
           <p className="eyebrow eyebrow-esc">02 · Monitor Popular · Escala Nacional & Estadual</p>
           <h2 id="propostas-titulo">Monitoramento de propostas e legislação</h2>
           <p className="secao-sub">
@@ -196,12 +197,13 @@ export default function MonitorPropostas() {
               aria-expanded={mostrarApis}
               onClick={() => setMostrarApis((v) => !v)}
             >
-              {mostrarApis ? "Ocultar APIs agrupadas ▲" : `Ver ${APIS_AGRUPADAS.length} APIs oficiais conectadas ▼`}
+              <span>{mostrarApis ? "Ocultar APIs agrupadas" : `Ver ${APIS_AGRUPADAS.length} APIs oficiais conectadas`}</span>
+              <span className="toggle-chevron" aria-hidden="true">▼</span>
             </button>
           </div>
         </div>
 
-        <dl className="placar-propostas" aria-label="Resumo do cumprimento das propostas">
+        <dl className="placar-propostas" data-reveal="" style={cssVar({ "--reveal-delay": "90ms" })} aria-label="Resumo do cumprimento das propostas">
           <div className="pp-cumprida">
             <dt>Consolidadas</dt>
             <dd>{totalCumpridas}</dd>
@@ -221,61 +223,67 @@ export default function MonitorPropostas() {
         </dl>
       </div>
 
-      {mostrarApis && (
-        <div className="apis-painel" role="region" aria-label="APIs oficiais agrupadas">
-          <div className="apis-painel-cab">
-            <strong>Central de Dados Abertos Legislativos e Executivos (Nacional & Estadual)</strong>
-            <span>Todas as proposições e indicadores abaixo são validados por testes automatizados de veracidade contra estas fontes primárias:</span>
+      <div
+        className="painel-expansivel"
+        data-aberto={mostrarApis ? "true" : "false"}
+        aria-hidden={!mostrarApis}
+      >
+        <div className="painel-expansivel-inner">
+          <div className="apis-painel" role="region" aria-label="APIs oficiais agrupadas">
+            <div className="apis-painel-cab">
+              <strong>Central de Dados Abertos Legislativos e Executivos (Nacional & Estadual)</strong>
+              <span>Todas as proposições e indicadores abaixo são validados por testes automatizados de veracidade contra estas fontes primárias:</span>
+            </div>
+            <ul className="apis-grade">
+              {APIS_AGRUPADAS.map((api) => (
+                <li key={api.id} className="api-card">
+                  <div className="api-card-topo">
+                    <span className={`api-esfera api-esfera-${api.esfera.toLowerCase()}`}>{api.esfera}</span>
+                    <strong>{api.nome}</strong>
+                  </div>
+                  <p>{api.descricao}</p>
+                  <div className="api-card-rodape">
+                    <code>{api.endpointBase}</code>
+                    <a href={api.docsUrl} target="_blank" rel="noopener noreferrer" tabIndex={mostrarApis ? undefined : -1}>
+                      Documentação / Swagger ↗
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="apis-grade">
-            {APIS_AGRUPADAS.map((api) => (
-              <li key={api.id} className="api-card">
-                <div className="api-card-topo">
-                  <span className={`api-esfera api-esfera-${api.esfera.toLowerCase()}`}>{api.esfera}</span>
-                  <strong>{api.nome}</strong>
-                </div>
-                <p>{api.descricao}</p>
-                <div className="api-card-rodape">
-                  <code>{api.endpointBase}</code>
-                  <a href={api.docsUrl} target="_blank" rel="noopener noreferrer">
-                    Documentação / Swagger ↗
-                  </a>
-                </div>
-              </li>
-            ))}
-          </ul>
         </div>
-      )}
+      </div>
 
       <div className="indicadores-oficiais-faixa" role="region" aria-label="Indicadores oficiais em tempo real">
-        <div className="ind-card">
+        <div className="ind-card" data-reveal="" style={cssVar({ "--reveal-delay": "0ms" })}>
           <span className="ind-rotulo">Salário Mínimo (BCB 1619)</span>
           <strong className="ind-valor">R$ {formatarNumeroBr(indicadores.salarioMinimoBCB?.valor, 2)}</strong>
           <small className="ind-ref">Ref. {indicadores.salarioMinimoBCB?.data || "—"}</small>
         </div>
-        <div className="ind-card">
+        <div className="ind-card" data-reveal="" style={cssVar({ "--reveal-delay": "50ms" })}>
           <span className="ind-rotulo">Desocupação (PNAD / BCB)</span>
           <strong className="ind-valor">{formatarNumeroBr(indicadores.desocupacaoPNAD?.valor || indicadores.desocupacaoBCB?.valor, 1)}%</strong>
           <small className="ind-ref">
             Ref. {formatarPeriodoPnad(indicadores.desocupacaoPNAD?.periodo) || indicadores.desocupacaoBCB?.data || "—"}
           </small>
         </div>
-        <div className="ind-card">
+        <div className="ind-card" data-reveal="" style={cssVar({ "--reveal-delay": "100ms" })}>
           <span className="ind-rotulo">IPCA 12 meses (BCB 13522)</span>
           <strong className="ind-valor">{formatarNumeroBr(indicadores.ipca12mBCB?.valor, 2)}%</strong>
           <small className="ind-ref">Ref. {indicadores.ipca12mBCB?.data || "—"}</small>
         </div>
-        <div className="ind-card">
+        <div className="ind-card" data-reveal="" style={cssVar({ "--reveal-delay": "150ms" })}>
           <span className="ind-rotulo">Endividamento Famílias (BCB)</span>
           <strong className="ind-valor">{formatarNumeroBr(indicadores.endividamentoFamiliasBCB?.valor, 2)}%</strong>
           <small className="ind-ref">Ref. {indicadores.endividamentoFamiliasBCB?.data || "—"}</small>
         </div>
-        <div className="ind-card">
+        <div className="ind-card" data-reveal="" style={cssVar({ "--reveal-delay": "200ms" })}>
           <span className="ind-rotulo">Índice de Gini (IBGE PNAD)</span>
           <strong className="ind-valor">{formatarNumeroBr(indicadores.giniPNAD?.valor, 3)}</strong>
           <small className="ind-ref">Ano {indicadores.giniPNAD?.periodo || "—"}</small>
         </div>
-        <div className="ind-card">
+        <div className="ind-card" data-reveal="" style={cssVar({ "--reveal-delay": "250ms" })}>
           <span className="ind-rotulo">Execução & Saúde (TED / CNES)</span>
           <strong className="ind-valor">
             {indicadores.datasusCnes?.ativo ? "CNES Ativo" : "CNES —"}
@@ -286,7 +294,7 @@ export default function MonitorPropostas() {
         </div>
       </div>
 
-      <div className="filtros-barra" role="region" aria-label="Filtros de propostas">
+      <div className="filtros-barra" data-reveal="" role="region" aria-label="Filtros de propostas">
         <div className="filtro-grupo">
           <span className="filtro-rotulo">Escala federativa (Casa Legislativa)</span>
           <div className="seletor">
@@ -349,11 +357,15 @@ export default function MonitorPropostas() {
         </div>
       </div>
 
-      <ul className="propostas-grade">
-        {visiveis.map((p) => {
+      <ul className="propostas-grade" key={`${esferaAtiva}-${eixoAtivo}-${statusFiltro}`}>
+        {visiveis.map((p, idx) => {
           const isEstadual = p.esfera === "estadual";
           return (
-            <li key={p.id} className={`proposta-card status-${p.status}`}>
+            <li
+              key={p.id}
+              className={`proposta-card status-${p.status} anim-lista-item`}
+              style={cssVar({ "--idx": idx })}
+            >
               <div className="proposta-topo">
                 <span className="proposta-num">{p.num}</span>
                 <span className={`proposta-esfera ${isEstadual ? "esfera-est" : "esfera-nac"}`}>

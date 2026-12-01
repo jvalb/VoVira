@@ -17,6 +17,10 @@
   --foco: #0b57d0;
   --display: Anton, "Archivo Narrow", "Arial Narrow", Impact, "Haettenschweiler", sans-serif;
   --margem: 56px;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-mid: 280ms;
+  --dur-slow: 460ms;
   font-family: Archivo, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color: var(--texto);
   background: var(--fundo);
@@ -136,10 +140,6 @@ small { color: var(--suave); }
   .grade { grid-template-columns: 1fr; height: auto; min-height: 0; }
   .col-mapa { height: 70vh; }
   .col-painel { border-left: 0; border-top: 1px solid var(--borda); max-height: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .cta, .trilhas-grade button { transition: none; }
 }
 
 /* controles */
@@ -591,4 +591,157 @@ select, input[type="search"] { border: 2px solid var(--preto); border-radius: 0;
   .placar-hero dd { font-size: 1.55rem; }
   .regiao-deltas { grid-template-columns: 1fr; gap: .75rem; }
   .propostas-sync-info { display: flex; width: 100%; flex-wrap: wrap; }
+}
+
+/* ===== Sistema de Motion e Micro-interações ===== */
+.proposta-card,
+.esquerda-card,
+.ind-card,
+.numeros-grade li,
+.fontes-card {
+  transition: transform var(--dur-mid) var(--ease-out-expo), box-shadow var(--dur-mid) var(--ease-out-expo);
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--dur-slow) var(--ease-out-expo), transform var(--dur-slow) var(--ease-out-expo), box-shadow var(--dur-mid) var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+.proposta-card:hover,
+.esquerda-card:hover,
+.ind-card:hover,
+.numeros-grade li:hover,
+.fontes-card:hover {
+  transform: translate(-2px, -2px);
+  transition-delay: 0ms;
+}
+
+/* Painéis expansíveis (grid-template-rows 0fr -> 1fr + fade) */
+.painel-expansivel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: grid-template-rows 300ms var(--ease-out-expo), opacity 240ms ease, visibility 0s linear 300ms;
+}
+.painel-expansivel[data-aberto="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+  transition: grid-template-rows 300ms var(--ease-out-expo), opacity 240ms ease, visibility 0s linear 0ms;
+}
+.painel-expansivel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+.painel-expansivel-inner > .apis-painel {
+  margin-right: 6px;
+}
+
+/* Entrada escalonada para listas filtradas e dropdown de busca */
+@keyframes vovira-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.anim-lista-item {
+  animation: vovira-enter 280ms var(--ease-out-expo) backwards;
+  animation-delay: calc(min(var(--idx, 0), 8) * 32ms);
+}
+.busca-lista {
+  animation: vovira-enter 180ms var(--ease-out-expo) both;
+}
+
+/* Transições táteis em controles, filtros, abas e botões */
+.menu button,
+.menu a {
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.seletor button {
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out-expo), box-shadow var(--dur-fast) var(--ease-out-expo);
+}
+.seletor button:hover {
+  transform: translateY(-1px);
+}
+.seletor button:active {
+  transform: translateY(1px);
+}
+.abas button {
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+.btn-apis-toggle,
+.ec-btn-radical,
+.btn-acao,
+.voltar-topo,
+.rank button {
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out-expo), box-shadow var(--dur-fast) var(--ease-out-expo);
+}
+.btn-apis-toggle:hover,
+.rank button:hover {
+  transform: translate(-1px, -1px);
+}
+.btn-apis-toggle:active,
+.ec-btn-radical:active,
+.btn-acao:active,
+.voltar-topo:active,
+.rank button:active {
+  transform: translateY(1px);
+}
+
+/* Indicador de seta/chevron ao expandir */
+.toggle-chevron,
+.ec-btn-indicador {
+  display: inline-block;
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+.toggle-chevron {
+  margin-left: .4rem;
+}
+[aria-expanded="true"] .toggle-chevron,
+[aria-expanded="true"] .ec-btn-indicador {
+  transform: rotate(180deg);
+}
+
+/* Barras de progresso e comparativos */
+.b-preench,
+.bd-lula,
+.bd-opo {
+  transition: width 480ms var(--ease-out-expo);
+}
+
+/* Acessibilidade: redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto;
+  }
 }

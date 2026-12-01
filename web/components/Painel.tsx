@@ -52,7 +52,7 @@ export default function Painel({ codigo }: { codigo: string }) {
   const totalZonas = Object.keys(d.zonas).length;
 
   return (
-    <div className="painel-conteudo">
+    <div key={d.codigo} className="painel-conteudo anim-lista-item">
       <header>
         <h2>
           {d.nome} <span className="uf">{d.uf}</span>

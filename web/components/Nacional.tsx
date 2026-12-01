@@ -23,7 +23,7 @@ export default function Nacional({
     .slice(0, 5);
 
   return (
-    <div className="painel-conteudo">
+    <div className="painel-conteudo anim-lista-item">
       <header>
         <h2>Brasil · Resultado Oficial</h2>
         <p className="nota">

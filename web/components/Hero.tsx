@@ -4,6 +4,7 @@ import { ReactNode, useState } from "react";
 import { resumo } from "@/lib/metrics";
 import { fInt, fPct, fPp } from "@/lib/format";
 import { Agg } from "@/lib/types";
+import { cssVar } from "@/lib/useScrollReveal";
 
 export type Destino = "local" | "propostas" | "regioes" | "esquerda";
 
@@ -127,7 +128,7 @@ export default function Hero({
 
       <section className="parabens-faixa" aria-labelledby="parabens-titulo">
         <div className="parabens-conteudo">
-          <div className="parabens-esq">
+          <div className="parabens-esq" data-reveal="">
             <p className="eyebrow eyebrow-esc">01 · Homenagem & Compromisso</p>
             <h2 id="parabens-titulo">Uma virada histórica de +10,37 milhões de votos no 2º turno</h2>
             <p>
@@ -135,15 +136,15 @@ export default function Hero({
             </p>
           </div>
           <ul className="parabens-pilares">
-            <li>
+            <li data-reveal="" style={cssVar({ "--reveal-delay": "0ms" })}>
               <strong>Democracia Soberana</strong>
               <span>Defesa intransigente do voto popular, das instituições públicas e da soberania nacional.</span>
             </li>
-            <li>
+            <li data-reveal="" style={cssVar({ "--reveal-delay": "80ms" })}>
               <strong>Justiça Social e Trabalho</strong>
               <span>Salário mínimo valorizado, isenção de IR até R$ 5 mil e combate sem trégua à fome.</span>
             </li>
-            <li>
+            <li data-reveal="" style={cssVar({ "--reveal-delay": "160ms" })}>
               <strong>Cobrança e Mobilização</strong>
               <span>Mais do que comemorar, acompanhar cada meta e impulsionar pautas populares avançadas.</span>
             </li>
@@ -155,7 +156,7 @@ export default function Hero({
         <div className="numeros-cab">
           <div>
             <p className="eyebrow eyebrow-esc">Os números oficiais (TSE)</p>
-            <p className="numeros-nota">
+            <p key={turnoHero} className="numeros-nota anim-lista-item">
               {turnoHero === "2t"
                 ? `2º turno 2026 (Eleição 6258), totalização oficial do TSE em ${totalizacao2T}.`
                 : `1º turno 2026 (Eleição 6257), totalização oficial do TSE em ${totalizacao1T}.`}{" "}
@@ -172,25 +173,25 @@ export default function Hero({
           </div>
         </div>
         <ul className="numeros-grade">
-          <li className="num-lula">
-            <strong>{fPct(r.lulaPct)}</strong>
+          <li className="num-lula" data-reveal="" style={cssVar({ "--reveal-delay": "0ms" })}>
+            <strong key={turnoHero} className="anim-lista-item">{fPct(r.lulaPct)}</strong>
             <span>Lula {turnoHero === "2t" ? "· Eleito" : ""}</span>
-            <small>{fInt(r.lula)} votos</small>
+            <small key={`${turnoHero}-l`} className="anim-lista-item">{fInt(r.lula)} votos</small>
           </li>
-          <li className="num-flavio">
-            <strong>{fPct(r.oponentePct)}</strong>
+          <li className="num-flavio" data-reveal="" style={cssVar({ "--reveal-delay": "70ms" })}>
+            <strong key={turnoHero} className="anim-lista-item">{fPct(r.oponentePct)}</strong>
             <span>Flávio Bolsonaro</span>
-            <small>{fInt(r.oponente)} votos</small>
+            <small key={`${turnoHero}-f`} className="anim-lista-item">{fInt(r.oponente)} votos</small>
           </li>
-          <li className="num-abst">
-            <strong>{fPct(r.abstPct)}</strong>
+          <li className="num-abst" data-reveal="" style={cssVar({ "--reveal-delay": "140ms" })}>
+            <strong key={turnoHero} className="anim-lista-item">{fPct(r.abstPct)}</strong>
             <span>Abstenção</span>
-            <small>{fInt(atual.abst)} pessoas</small>
+            <small key={`${turnoHero}-a`} className="anim-lista-item">{fInt(atual.abst)} pessoas</small>
           </li>
-          <li className="num-dif">
-            <strong>{fInt(Math.abs(r.margem))}</strong>
+          <li className="num-dif" data-reveal="" style={cssVar({ "--reveal-delay": "210ms" })}>
+            <strong key={turnoHero} className="anim-lista-item">{fInt(Math.abs(r.margem))}</strong>
             <span>Diferença em votos</span>
-            <small>{r.margem >= 0 ? `Lula à frente (${fPp(r.margemPp)})` : `1º turno (${fPp(r.margemPp)})`}</small>
+            <small key={`${turnoHero}-d`} className="anim-lista-item">{r.margem >= 0 ? `Lula à frente (${fPp(r.margemPp)})` : `1º turno (${fPp(r.margemPp)})`}</small>
           </li>
         </ul>
       </section>
@@ -199,8 +200,8 @@ export default function Hero({
         <p className="eyebrow eyebrow-esc">Painel Pós-Eleição</p>
         <h2 id="trilhas-titulo">Escolha uma trilha</h2>
         <ol className="trilhas-grade trilhas-grade-4">
-          {TRILHAS.map((t) => (
-            <li key={t.n}>
+          {TRILHAS.map((t, idx) => (
+            <li key={t.n} data-reveal="" style={cssVar({ "--reveal-delay": `${idx * 70}ms` })}>
               <button type="button" onClick={() => onIr(t.destino)}>
                 <span className="t-num">{t.n}</span>
                 <span className="t-tit">{t.titulo}</span>

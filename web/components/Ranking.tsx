@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { fInt, fPct } from "@/lib/format";
 import { formatarRankingWhatsApp } from "@/lib/share";
 import { ModoRanking } from "@/lib/ranking";
+import { cssVar } from "@/lib/useScrollReveal";
 
 type Modo = ModoRanking;
 
@@ -117,7 +118,7 @@ export default function Ranking({ onSelect }: { onSelect: (codigo: string) => vo
                 onClick={copiarRanking}
                 title="Copiar lista de cidades prioritárias formatada para WhatsApp"
               >
-                {copiado ? "✓ Lista Copiada!" : "📋 Copiar Lista (WhatsApp)"}
+                {copiado ? "Lista Copiada" : "Copiar Lista (WhatsApp)"}
               </button>
               <button
                 type="button"
@@ -125,13 +126,13 @@ export default function Ranking({ onSelect }: { onSelect: (codigo: string) => vo
                 onClick={compartilharWhatsApp}
                 title="Compartilhar lista de cidades no WhatsApp"
               >
-                💬 WhatsApp
+                WhatsApp
               </button>
             </div>
           )}
-          <ol className="rank">
-            {r.linhas.map((l) => (
-              <li key={l.codigo}>
+          <ol className="rank" key={`${modo}-${uf}`}>
+            {r.linhas.map((l, idx) => (
+              <li key={l.codigo} className="anim-lista-item" style={cssVar({ "--idx": idx })}>
                 <button onClick={() => onSelect(l.codigo)}>
                   <span className="r-nome">
                     {l.nome} <small>{l.uf}</small>
