@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-01T23:00:31Z",
+  "atualizadoEm": "2026-12-12T03:54:44Z",
   "metodoAtualizacao": "Multi-esfera (Câmara Federal Proposições/Votações + Senado/Congresso + Assembleias Estaduais SAPL/ALMG + BCB SGS + IBGE PNAD + Transferegov TED + DataSUS CNES)",
   "indicadoresOficiais": {
     "salarioMinimoBCB": {
@@ -11,8 +11,8 @@
       "valor": "5.1"
     },
     "ipca12mBCB": {
-      "data": "01/10/2026",
-      "valor": "4.63"
+      "data": "01/11/2026",
+      "valor": "4.82"
     },
     "endividamentoFamiliasBCB": {
       "data": "01/09/2026",
