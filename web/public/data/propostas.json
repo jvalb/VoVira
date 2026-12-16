@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-15T08:10:45Z",
+  "atualizadoEm": "2026-12-16T20:07:34Z",
   "metodoAtualizacao": "Multi-esfera (Câmara Federal Proposições/Votações + Senado/Congresso + Assembleias Estaduais SAPL/ALMG + BCB SGS + IBGE PNAD + Transferegov TED + DataSUS CNES)",
   "indicadoresOficiais": {
     "salarioMinimoBCB": {
@@ -393,8 +393,8 @@
       "casaLegislativa": "Senado Federal & Câmara dos Deputados",
       "titulo": "Regulação democrática das plataformas digitais, IA soberana e direitos de entregadores",
       "eixo": "Democracia e Soberania",
-      "status": "nao_iniciada",
-      "progresso": 35,
+      "status": "andamento",
+      "progresso": 55,
       "regraAutomatica": "legislativa",
       "overrideManual": false,
       "promessa": "Responsabilizar grandes plataformas digitais contra ataques à democracia, desenvolver infraestrutura pública de IA (Plano Brasileiro de IA) e garantir direitos previdenciários a trabalhadores de aplicativos.",
@@ -405,15 +405,15 @@
       "proposicaoCodigo": "PL 2338/2023 e PLP 12/2024",
       "urlFonte": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262",
       "urlSenado": "https://legis.senado.leg.br/dadosabertos/processo/8441243",
-      "situacaoCamara": "Aguardando Parecer",
+      "situacaoCamara": "Pronta para Pauta",
       "situacaoSenado": "REMETIDA À CÂMARA DOS DEPUTADOS (SF)",
       "normaGerada": "",
-      "ultimaTramitacao": "Matéria não apreciada em face do encerramento da Ordem do Dia.",
-      "dataUltimaTramitacao": "2026-12-14",
+      "ultimaTramitacao": "Alteração do Regime de Tramitação desta proposição em virtude da Aprovação do REQ 4689/2026.",
+      "dataUltimaTramitacao": "2026-12-16",
       "ementaOficial": "Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.",
-      "sha256Verificacao": "25ea2578165f541769cccb06553cf765a8d0ca9bdd539116f38e4a973645a4a5",
-      "totalVotacoesCamara": 164,
-      "ultimaVotacaoCamara": "SECAP(SGM) (2026-02-11): Deferido o requerimento REQ 5786/2025 , nos termos do artigo 104, caput, do RICD",
+      "sha256Verificacao": "9155c17e46c928e7f1d2ce4db0f4c28da4bff59dbaea47ae1d23bacbe943f893",
+      "totalVotacoesCamara": 169,
+      "ultimaVotacaoCamara": "PLEN (2026-12-16): Aprovado o Requerimento de Urgência (Art. 155 do RICD). Sim: 298; Não: 154; Abstenção: 2; Total: 454.",
       "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2487262/votacoes"
     },
     {
