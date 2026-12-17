@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-16T20:07:34Z",
+  "atualizadoEm": "2026-12-17T17:01:17Z",
   "metodoAtualizacao": "Multi-esfera (Câmara Federal Proposições/Votações + Senado/Congresso + Assembleias Estaduais SAPL/ALMG + BCB SGS + IBGE PNAD + Transferegov TED + DataSUS CNES)",
   "indicadoresOficiais": {
     "salarioMinimoBCB": {
@@ -393,8 +393,8 @@
       "casaLegislativa": "Senado Federal & Câmara dos Deputados",
       "titulo": "Regulação democrática das plataformas digitais, IA soberana e direitos de entregadores",
       "eixo": "Democracia e Soberania",
-      "status": "andamento",
-      "progresso": 55,
+      "status": "nao_iniciada",
+      "progresso": 25,
       "regraAutomatica": "legislativa",
       "overrideManual": false,
       "promessa": "Responsabilizar grandes plataformas digitais contra ataques à democracia, desenvolver infraestrutura pública de IA (Plano Brasileiro de IA) e garantir direitos previdenciários a trabalhadores de aplicativos.",
@@ -405,14 +405,14 @@
       "proposicaoCodigo": "PL 2338/2023 e PLP 12/2024",
       "urlFonte": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262",
       "urlSenado": "https://legis.senado.leg.br/dadosabertos/processo/8441243",
-      "situacaoCamara": "Pronta para Pauta",
+      "situacaoCamara": "Aguardando Deliberação",
       "situacaoSenado": "REMETIDA À CÂMARA DOS DEPUTADOS (SF)",
       "normaGerada": "",
-      "ultimaTramitacao": "Alteração do Regime de Tramitação desta proposição em virtude da Aprovação do REQ 4689/2026.",
-      "dataUltimaTramitacao": "2026-12-16",
+      "ultimaTramitacao": "Apresentação do REQ n. 4704/2026 (Requerimento de Retirada de Proposição de Iniciativa Coletiva), pela Deputada Any Ortiz (PP/RS), que \"Requer a retirada de...",
+      "dataUltimaTramitacao": "2026-12-17",
       "ementaOficial": "Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.",
-      "sha256Verificacao": "9155c17e46c928e7f1d2ce4db0f4c28da4bff59dbaea47ae1d23bacbe943f893",
-      "totalVotacoesCamara": 169,
+      "sha256Verificacao": "d07684235c5ccf24cc20831b15fb56fc17537de0aecf7258c066194a234b895a",
+      "totalVotacoesCamara": 167,
       "ultimaVotacaoCamara": "PLEN (2026-12-16): Aprovado o Requerimento de Urgência (Art. 155 do RICD). Sim: 298; Não: 154; Abstenção: 2; Total: 454.",
       "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2487262/votacoes"
     },
