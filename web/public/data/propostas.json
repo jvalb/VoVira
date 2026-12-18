@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-17T17:01:17Z",
+  "atualizadoEm": "2026-12-18T17:13:11Z",
   "metodoAtualizacao": "Multi-esfera (Câmara Federal Proposições/Votações + Senado/Congresso + Assembleias Estaduais SAPL/ALMG + BCB SGS + IBGE PNAD + Transferegov TED + DataSUS CNES)",
   "indicadoresOficiais": {
     "salarioMinimoBCB": {
@@ -408,7 +408,7 @@
       "situacaoCamara": "Aguardando Deliberação",
       "situacaoSenado": "REMETIDA À CÂMARA DOS DEPUTADOS (SF)",
       "normaGerada": "",
-      "ultimaTramitacao": "Apresentação do REQ n. 4704/2026 (Requerimento de Retirada de Proposição de Iniciativa Coletiva), pela Deputada Any Ortiz (PP/RS), que \"Requer a retirada de...",
+      "ultimaTramitacao": "Apresentação do REQ n. 4707/2026 (Requerimento de Retirada de Proposição de Iniciativa Coletiva), pela Deputada Laura Carneiro (PSD/RJ), que \"Requer retirada...",
       "dataUltimaTramitacao": "2026-12-17",
       "ementaOficial": "Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.",
       "sha256Verificacao": "d07684235c5ccf24cc20831b15fb56fc17537de0aecf7258c066194a234b895a",
