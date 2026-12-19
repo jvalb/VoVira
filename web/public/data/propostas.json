@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-18T17:13:11Z",
+  "atualizadoEm": "2026-12-19T15:43:19Z",
   "metodoAtualizacao": "Multi-esfera (Câmara Federal Proposições/Votações + Senado/Congresso + Assembleias Estaduais SAPL/ALMG + BCB SGS + IBGE PNAD + Transferegov TED + DataSUS CNES)",
   "indicadoresOficiais": {
     "salarioMinimoBCB": {
@@ -408,11 +408,11 @@
       "situacaoCamara": "Aguardando Deliberação",
       "situacaoSenado": "REMETIDA À CÂMARA DOS DEPUTADOS (SF)",
       "normaGerada": "",
-      "ultimaTramitacao": "Apresentação do REQ n. 4707/2026 (Requerimento de Retirada de Proposição de Iniciativa Coletiva), pela Deputada Laura Carneiro (PSD/RJ), que \"Requer retirada...",
-      "dataUltimaTramitacao": "2026-12-17",
+      "ultimaTramitacao": "Apresentação do REQ n. 4712/2026 (Requerimento de Retirada de Proposição de Iniciativa Coletiva), pela Deputada Laura Carneiro (PSD/RJ), que \"Dispõe sobre o...",
+      "dataUltimaTramitacao": "2026-12-18",
       "ementaOficial": "Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.",
       "sha256Verificacao": "d07684235c5ccf24cc20831b15fb56fc17537de0aecf7258c066194a234b895a",
-      "totalVotacoesCamara": 167,
+      "totalVotacoesCamara": 195,
       "ultimaVotacaoCamara": "PLEN (2026-12-16): Aprovado o Requerimento de Urgência (Art. 155 do RICD). Sim: 298; Não: 154; Abstenção: 2; Total: 454.",
       "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2487262/votacoes"
     },
