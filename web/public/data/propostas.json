@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-19T15:43:19Z",
+  "atualizadoEm": "2026-12-21T20:00:51Z",
   "metodoAtualizacao": "Multi-esfera (Câmara Federal Proposições/Votações + Senado/Congresso + Assembleias Estaduais SAPL/ALMG + BCB SGS + IBGE PNAD + Transferegov TED + DataSUS CNES)",
   "indicadoresOficiais": {
     "salarioMinimoBCB": {
@@ -408,8 +408,8 @@
       "situacaoCamara": "Aguardando Deliberação",
       "situacaoSenado": "REMETIDA À CÂMARA DOS DEPUTADOS (SF)",
       "normaGerada": "",
-      "ultimaTramitacao": "Apresentação do REQ n. 4712/2026 (Requerimento de Retirada de Proposição de Iniciativa Coletiva), pela Deputada Laura Carneiro (PSD/RJ), que \"Dispõe sobre o...",
-      "dataUltimaTramitacao": "2026-12-18",
+      "ultimaTramitacao": "Matéria não apreciada em face do encerramento da Ordem do Dia.",
+      "dataUltimaTramitacao": "2026-12-21",
       "ementaOficial": "Dispõe sobre o desenvolvimento, o fomento e o uso ético e responsável da inteligência artificial com base na centralidade da pessoa humana.",
       "sha256Verificacao": "d07684235c5ccf24cc20831b15fb56fc17537de0aecf7258c066194a234b895a",
       "totalVotacoesCamara": 195,
