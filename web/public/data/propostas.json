@@ -1,5 +1,5 @@
 {
-  "atualizadoEm": "2026-12-21T20:00:51Z",
+  "atualizadoEm": "2026-12-24T17:30:37Z",
   "metodoAtualizacao": "Multi-esfera (Câmara Federal Proposições/Votações + Senado/Congresso + Assembleias Estaduais SAPL/ALMG + BCB SGS + IBGE PNAD + Transferegov TED + DataSUS CNES)",
   "indicadoresOficiais": {
     "salarioMinimoBCB": {
@@ -120,12 +120,12 @@
       "urlFonte": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2233802",
       "urlSenado": "https://legis.senado.leg.br/dadosabertos/processo/1396298",
       "situacaoCamara": "Transformado em Norma Jurídica",
-      "situacaoSenado": "PRONTO PARA DELIBERAÇÃO DO PLENÁRIO (SF)",
+      "situacaoSenado": "ARQUIVADA AO FINAL DA LEGISLATURA (SF)",
       "normaGerada": "Emenda Constitucional nº 141/2026",
       "ultimaTramitacao": "Transformado na Emenda Constitucional 141/2026. DOU 16/10/2026 PÁG 02 COL 02 - Edição Extra A.",
       "dataUltimaTramitacao": "2026-10-16",
       "ementaOficial": "Altera o Art. 7º inciso XII da constituição Federal, reduzindo a jornada de trabalho a 36 horas semanais em 10 anos.",
-      "sha256Verificacao": "9a9937f19438789285b332854039475b68659df93c86a75ed48741bf76b47483",
+      "sha256Verificacao": "3e131d254d3c1db137a094d31dca6938a3e183d1e35cc8712a82bc6dfa514dc8",
       "totalVotacoesCamara": 123,
       "ultimaVotacaoCamara": "PLEN (2026-05-27): Aprovada, em segundo turno, a Proposta de Emenda à Constituição n° 221, de 2019. . Sim: 461; Não: 19; Total: 480.",
       "urlVotacoesCamara": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2233802/votacoes"
